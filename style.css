@@ -113,3 +113,17 @@ h2{margin:34px 0 12px}
 .pin table{display:table;table-layout:auto;font-size:13px;width:100%}
 .pin th,.pin td{padding:7px 4px;min-width:0;word-break:keep-all;line-height:1.5}
 .pin td:first-child{min-width:64px}
+/* 변형 B: 큼직한 글씨와 넉넉한 간격 */
+body{font-size:19px;line-height:2;letter-spacing:-.01em}
+.wrap{max-width:640px;padding:0 22px}
+.doc p{margin:0 0 1.5em}
+.doc h3,.pin .doc h3,.pin h3{margin:2.4em 0 .8em;font-size:21px}
+.doc li{margin-bottom:1em;line-height:1.95}
+.doc ul,.doc ol{margin:0 0 1.6em}
+.pin .greet{margin:1.3em 0 1.6em;padding:12px 0;line-height:1.8}
+.pin .callout{margin:1.8em 0;padding:18px 18px}
+.pin .closing{margin-top:2.4em}
+.doc table{font-size:14px}
+details{padding:18px 2px}
+h2{margin:40px 0 16px;font-size:22px}
+.ttl2{font-size:30px}.sub2{font-size:17px}
