@@ -38,7 +38,7 @@
 </section>
 <section data-k="post"><h2>글</h2>
 {% assign articles = site.articles | where_exp: "x", "x.tab != 'truth'" | reverse %}
-{% for p in articles %}<details class="doc"{% if forloop.index < 3 %} open{% endif %}><summary>{{ p.title | escape }}<time>{{ p.date | date: "%Y.%m.%d" }}</time></summary>
+{% for p in articles %}<details class="doc"{% if forloop.index < 3 %} open{% endif %}><summary>{% if p.status %}<span class="badge">{{ p.status | escape }}</span> {% endif %}{{ p.title | escape }}<time>{{ p.date | date: "%Y.%m.%d" }}</time></summary>
 {{ p.content | markdownify | replace: 'src="/images/', img }}
 </details>
 {% endfor %}
@@ -72,7 +72,7 @@
 <p class="newsnote">확인된 사실과 확인이 필요한 사항을 구분해 근거와 함께 정리합니다. 근거가 없는 내용은 단정하지 않고 "확인 요청"으로 표시하며, 특정인을 비난하려는 것이 아니라 투명한 사업 진행을 위한 확인입니다.</p>
 <div class="sub"><h3 class="subh">확인 요청·알림</h3>
 {% assign articles = site.articles | where: "tab", "truth" | reverse %}
-{% for p in articles %}<details class="doc"{% if forloop.index < 3 %} open{% endif %}><summary>{{ p.title | escape }}<time>{{ p.date | date: "%Y.%m.%d" }}</time></summary>
+{% for p in articles %}<details class="doc"{% if forloop.index < 3 %} open{% endif %}><summary>{% if p.status %}<span class="badge">{{ p.status | escape }}</span> {% endif %}{{ p.title | escape }}<time>{{ p.date | date: "%Y.%m.%d" }}</time></summary>
 {{ p.content | markdownify | replace: 'src="/images/', img }}
 </details>
 {% endfor %}
