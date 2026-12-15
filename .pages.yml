@@ -68,6 +68,8 @@ content:
       - {name: enabled, label: 팝업 보이기 (끄면 팝업이 나오지 않음), type: boolean}
       - {name: title, label: 팝업 제목, type: string}
       - {name: body, label: 팝업 내용, type: text}
+      - {name: protect, label: 복사 방지 켜기 (선택·우클릭·그림 저장·인쇄 막기, 억지력만 있음), type: boolean}
+      - {name: watermark, label: '"무단 유출 금지" 흐린 글씨 넣기 (복사 방지가 켜져 있을 때)', type: boolean}
       - {name: version, label: 내용을 바꾼 뒤 모두에게 다시 보이려면 숫자를 올리세요 (예 1→2), type: string}
   - name: site
     label: 홈페이지 설정

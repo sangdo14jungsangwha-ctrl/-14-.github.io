@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
 </head>
-<body>
+<body{% if site.data.popup.protect %} class="protect{% if site.data.popup.watermark %} wm{% endif %}"{% endif %}>
 {% capture img %}src="{{ '/images/' | relative_url }}{% endcapture %}
 <div class="wrap">
 <header class="top"><div class="ttl"><h1>{{ site.data.site.title | escape }}</h1><p>{{ site.data.site.subtitle | escape }}</p></div>
@@ -98,6 +98,17 @@ document.getElementById('pop-today').onclick=function(){try{localStorage.setItem
 p.addEventListener('click',function(e){if(e.target===p)close()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden)close()});
 open();
+})();
+</script>
+{% endif %}
+{% if site.data.popup.protect %}
+<script>
+(function(){
+var b=document.body;
+function ok(t){return t&&t.closest&&t.closest('a,button,input,textarea,select')}
+['contextmenu','copy','cut','dragstart','selectstart'].forEach(function(ev){
+document.addEventListener(ev,function(e){if(ev==='contextmenu'&&ok(e.target))return;e.preventDefault()});
+});
 })();
 </script>
 {% endif %}
