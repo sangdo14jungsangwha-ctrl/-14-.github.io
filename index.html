@@ -44,7 +44,9 @@
 {% endfor %}
 <h3 class="subh">영상</h3>
 {% for v in site.data.videos.items %}{% assign id = v.url | split: "youtu.be/" | last | split: "v=" | last | split: "shorts/" | last | split: "&" | first | split: "?" | first %}
-<div class="video"><p>{{ v.title | escape }}</p><iframe src="https://www.youtube-nocookie.com/embed/{{ id | escape }}" title="{{ v.title | escape }}" allowfullscreen></iframe></section>
+<div class="video"><p>{{ v.title | escape }}</p><iframe src="https://www.youtube-nocookie.com/embed/{{ id | escape }}" title="{{ v.title | escape }}" allowfullscreen></iframe></div>
+{% else %}<p class="empty">등록된 영상이 없습니다.</p>{% endfor %}
+</section>
 <section data-k="news"><h2>소식</h2>
 <p class="newsnote">서울시 정책과 상도14구역 관련 보도를 정리했습니다. 출처와 날짜를 함께 적었고, 확인되지 않은 내용은 그렇다고 밝혔습니다.</p>
 {% assign news = site.news | sort: "date" | reverse %}
@@ -78,8 +80,6 @@
 {% endfor %}
 </div>
 
-{% else %}<p class="empty">등록된 영상이 없습니다.</p>{% endfor %}
-</div>
 
 <div class="sub"><h3 class="subh">추적 기록</h3>
 {% assign truth = site.truth | sort: "date" | reverse %}
