@@ -104,7 +104,11 @@ content:
     type: file
     path: _data/popup.yml
     fields:
-      - {name: enabled, label: 팝업 보이기 (끄면 팝업이 나오지 않음), type: boolean}
+      - {name: greeting_enabled, label: '[1번째 팝업] 위원장 인사말 보이기', type: boolean}
+      - {name: greeting_title, label: '[1번째 팝업] 제목', type: string}
+      - {name: greeting_body, label: '[1번째 팝업] 인사말 내용 (줄바꿈 그대로 보입니다)', type: text}
+      - {name: greeting_version, label: '[1번째 팝업] 내용을 바꾼 뒤 모두에게 다시 보이려면 숫자를 올리세요', type: string}
+      - {name: enabled, label: '[2번째 팝업] 유출 금지 안내 보이기', type: boolean}
       - {name: title, label: 팝업 제목, type: string}
       - {name: body, label: 팝업 내용, type: text}
       - {name: protect, label: 복사 방지 켜기 (선택·우클릭·그림 저장·인쇄 막기, 억지력만 있음), type: boolean}

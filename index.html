@@ -112,26 +112,45 @@ document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-pressed'
 document.querySelectorAll('section').forEach(s=>s.hidden=b.dataset.f!=='all'&&s.dataset.k!==b.dataset.f);
 });
 </script>
+{% if site.data.popup.greeting_enabled or site.data.popup.enabled %}
+{% if site.data.popup.greeting_enabled %}
+<div id="pop-g" class="pop" role="dialog" aria-modal="true" aria-labelledby="pop-g-t" hidden>
+<div class="pop-box">
+<h2 id="pop-g-t">{{ site.data.popup.greeting_title | escape }}</h2>
+<div class="pop-body pre">{{ site.data.popup.greeting_body | escape }}</div>
+<div class="pop-btns"><button type="button" data-today>오늘 하루 보지 않기</button><button type="button" data-close class="main">닫기</button></div>
+</div></div>
+{% endif %}
 {% if site.data.popup.enabled %}
 <div id="pop" class="pop" role="dialog" aria-modal="true" aria-labelledby="pop-t" hidden>
 <div class="pop-box">
 <h2 id="pop-t">{{ site.data.popup.title | escape }}</h2>
 <div class="pop-body">{{ site.data.popup.body | markdownify }}</div>
-<div class="pop-btns"><button type="button" id="pop-today">오늘 하루 보지 않기</button><button type="button" id="pop-close" class="main">닫기</button></div>
+<div class="pop-btns"><button type="button" data-today>오늘 하루 보지 않기</button><button type="button" data-close class="main">닫기</button></div>
 </div></div>
+{% endif %}
 <script>
 (function(){
-var p=document.getElementById('pop');if(!p)return;
-var ver='{{ site.data.popup.version | default: "1" | escape }}',key='sd14-popup',d=new Date(),
-today=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
-try{if(localStorage.getItem(key)===today+'|'+ver)return}catch(e){}
-function open(){p.hidden=false;document.getElementById('pop-close').focus();document.body.style.overflow='hidden'}
-function close(){p.hidden=true;document.body.style.overflow=''}
-document.getElementById('pop-close').onclick=close;
-document.getElementById('pop-today').onclick=function(){try{localStorage.setItem(key,today+'|'+ver)}catch(e){}close()};
-p.addEventListener('click',function(e){if(e.target===p)close()});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden)close()});
-open();
+var d=new Date(),today=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+var list=[];
+{% if site.data.popup.greeting_enabled %}list.push({el:document.getElementById('pop-g'),key:'sd14-popup-g',ver:'{{ site.data.popup.greeting_version | default: "1" | escape }}'});{% endif %}
+{% if site.data.popup.enabled %}list.push({el:document.getElementById('pop'),key:'sd14-popup',ver:'{{ site.data.popup.version | default: "1" | escape }}'});{% endif %}
+list=list.filter(function(x){if(!x.el)return false;try{return localStorage.getItem(x.key)!==today+'|'+x.ver}catch(e){return true}});
+var idx=0;
+function show(){
+  if(idx>=list.length){document.body.style.overflow='';return}
+  var x=list[idx];x.el.hidden=false;document.body.style.overflow='hidden';
+  x.el.querySelector('[data-close]').focus();
+  x.el.querySelector('.pop-body').scrollTop=0;
+}
+function next(){list[idx].el.hidden=true;idx++;show()}
+list.forEach(function(x){
+  x.el.querySelector('[data-close]').onclick=next;
+  x.el.querySelector('[data-today]').onclick=function(){try{localStorage.setItem(x.key,today+'|'+x.ver)}catch(e){}next()};
+  x.el.addEventListener('click',function(e){if(e.target===x.el)next()});
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&idx<list.length&&!list[idx].el.hidden)next()});
+show();
 })();
 </script>
 {% endif %}
