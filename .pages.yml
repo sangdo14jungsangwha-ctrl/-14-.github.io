@@ -22,6 +22,13 @@ content:
     filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
     format: yaml-frontmatter
     fields:
+      - name: tab
+        label: 어느 탭에 보일까요
+        type: select
+        options:
+          values:
+            - {value: post, label: 글 탭}
+            - {value: truth, label: 진실추적 탭}
       - {name: title, label: 제목, type: string, required: true}
       - {name: date, label: 날짜, type: date, required: true}
       - {name: body, label: 내용, type: rich-text}
