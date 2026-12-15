@@ -28,3 +28,7 @@ details.pin summary::before{content:"[공지] ";color:var(--main)}
 .grid figcaption,.empty{color:var(--sub);font-size:14px}
 small.ex{color:var(--sub)}
 footer{margin:36px 0 30px;padding-top:12px;border-top:1px solid var(--line);color:var(--sub);font-size:14px}
+header.top{display:flex;gap:14px;align-items:center;justify-content:space-between}
+header.top .ttl{flex:1;min-width:0}
+.hq{flex:none;width:76px;text-align:center;color:var(--sub);font-size:12px;text-decoration:none;line-height:1.3}
+.hq img{display:block;width:76px;height:76px;border:1px solid var(--line);padding:2px;box-sizing:border-box;background:#fff}
