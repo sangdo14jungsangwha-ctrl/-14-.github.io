@@ -117,9 +117,7 @@ document.querySelectorAll('section').forEach(s=>s.hidden=b.dataset.f!=='all'&&s.
 <div id="pop-g" class="pop" role="dialog" aria-modal="true" aria-labelledby="pop-g-t" hidden>
 <div class="pop-box">
 <h2 id="pop-g-t">{{ site.data.popup.greeting_title | escape }}</h2>
-{% capture nl %}
-{% endcapture %}{% assign nl2 = nl | append: nl %}{% assign gparas = site.data.popup.greeting_body | split: nl2 %}{% assign gdix = gparas.size | minus: 1 %}
-<div class="pop-body pre">{% for para in gparas %}{% assign glines = para | split: nl %}<div class="gp{% if forloop.first %} gfirst{% endif %}{% if forloop.last %} gsign{% elsif forloop.index == gdix %} gdate{% endif %}">{% for line in glines %}<div class="gl{% assign c2 = line | slice: 1, 1 %}{% if c2 == "." %} gli{% endif %}">{{ line | escape }}</div>{% endfor %}</div>{% endfor %}</div>
+<div class="pop-body pre">{{ site.data.popup.greeting_body | escape }}</div>
 <div class="pop-btns"><button type="button" data-today>오늘 하루 보지 않기</button><button type="button" data-close class="main">닫기</button></div>
 </div></div>
 {% endif %}
