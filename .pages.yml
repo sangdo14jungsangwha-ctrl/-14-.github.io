@@ -36,6 +36,18 @@ content:
       - {name: date, label: 날짜, type: date, required: true}
       - {name: question, label: 질문 내용 (개인정보 빼고 정리), type: text}
       - {name: body, label: 답변, type: rich-text}
+  - name: news
+    label: 소식
+    type: collection
+    path: _news
+    filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
+    format: yaml-frontmatter
+    fields:
+      - {name: title, label: 제목, type: string, required: true}
+      - {name: date, label: 기사 날짜, type: date, required: true}
+      - {name: source, label: 출처 (예 한국경제), type: string, required: true}
+      - {name: url, label: 원문 주소, type: string, required: true}
+      - {name: body, label: 요약 (확인 안 된 내용은 그렇다고 적기), type: rich-text}
   - name: videos
     label: 동영상
     type: file
@@ -48,12 +60,7 @@ content:
         fields:
           - {name: title, label: 제목, type: string, required: true}
           - {name: url, label: 유튜브 주소, type: string, required: true}
-  - name: photos
-    label: 사진
-    type: file
-    path: _data/photos.yml
-    fields:
-      - name: items
+  - name: items
         label: 사진 목록
         type: object
         list: true

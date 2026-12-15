@@ -14,7 +14,7 @@
 <header class="top"><div class="ttl"><h1>{{ site.data.site.title | escape }}</h1><p>{{ site.data.site.subtitle | escape }}</p></div>
 <a class="hq" href="{{ site.data.site.kakao }}" target="_blank" rel="noopener" aria-label="카카오톡 소통방 입장"><img src="{{ '/images/kakao-qr.png' | relative_url }}" alt="카카오톡 소통방 QR코드"><span>상도14구역<br>정추위 소통방</span></a></header>
 <nav aria-label="보기">
-<button data-f="all" aria-pressed="true">전체</button><button data-f="notice" aria-pressed="false">공지</button><button data-f="post" aria-pressed="false">글</button><button data-f="video" aria-pressed="false">영상</button><button data-f="photo" aria-pressed="false">사진</button><button data-f="qna" aria-pressed="false">문의·답변</button>
+<button data-f="all" aria-pressed="true">전체</button><button data-f="notice" aria-pressed="false">공지</button><button data-f="post" aria-pressed="false">글</button><button data-f="video" aria-pressed="false">영상</button><button data-f="news" aria-pressed="false">소식</button><button data-f="qna" aria-pressed="false">문의·답변</button>
 </nav>
 <section data-k="notice"><h2>중요 공지</h2>
 {% assign notices = site.notices | reverse %}
@@ -38,9 +38,14 @@
 <div class="video"><p>{{ v.title | escape }}</p><iframe src="https://www.youtube-nocookie.com/embed/{{ id | escape }}" title="{{ v.title | escape }}" allowfullscreen></iframe></div>
 {% else %}<p class="empty">등록된 영상이 없습니다.</p>{% endfor %}
 </section>
-<section data-k="photo"><h2>사진</h2>
-<div class="grid">{% for x in site.data.photos.items %}<figure><a href="{{ x.image | relative_url }}"><img src="{{ x.image | relative_url }}" alt="{{ x.caption | escape }}"></a><figcaption>{{ x.caption | escape }}</figcaption></figure>{% endfor %}</div>
-{% if site.data.photos.items == empty or site.data.photos.items.size == 0 %}<p class="empty">등록된 사진이 없습니다.</p>{% endif %}
+<section data-k="news"><h2>소식</h2>
+<p class="newsnote">서울시 정책과 상도14구역 관련 보도를 정리했습니다. 출처와 날짜를 함께 적었고, 확인되지 않은 내용은 그렇다고 밝혔습니다.</p>
+{% assign news = site.news | sort: "date" | reverse %}
+{% for p in news %}<details class="doc"{% if forloop.first %} open{% endif %}><summary>{{ p.title | escape }}<time>{{ p.date | date: "%Y.%m.%d" }} · {{ p.source | escape }}</time></summary>
+{{ p.content | markdownify | replace: 'src="/images/', img }}
+<p class="src">출처: {{ p.source | escape }} ({{ p.date | date: "%Y.%m.%d" }}) · <a href="{{ p.url }}" target="_blank" rel="noopener">원문 보기</a></p>
+</details>
+{% else %}<p class="empty">아직 올라온 소식이 없습니다.</p>{% endfor %}
 </section>
 <section data-k="qna"><h2>문의·답변</h2>
 <div class="ask"><p><b>궁금한 점이나 확인이 필요한 내용을 보내 주세요.</b> 접수된 질문은 정상화추진위원회에서 확인한 뒤, 개인정보를 뺀 내용으로 아래에 답변을 올립니다.</p>
