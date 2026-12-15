@@ -65,8 +65,10 @@ content:
       - {name: title, label: 기사 제목, type: string, required: true}
       - {name: date, label: 기사 날짜, type: date, required: true}
       - {name: source, label: 언론사 (예 이투데이), type: string, required: true}
-      - {name: url, label: 기사 주소, type: string, required: true}
-      - {name: body, label: 요약 (사실로 보도된 내용과 익명·주장을 나누어 적기), type: rich-text}
+      - {name: url, label: 기사 주소 (링크 버튼으로 연결됨), type: string, required: true}
+      - {name: summary, label: 요약 2~3줄 (사실·의견·주장을 구분해 적기), type: text, required: true}
+      - {name: image, label: 기사 대표 사진 주소 (선택, 사진 파일을 올리지 않고 기사 쪽 주소만 연결), type: string}
+      - {name: image_credit, label: 사진 출처 문구 (예 사진 이투데이 기사), type: string}
   - name: truth
     label: 진실추적
     type: collection

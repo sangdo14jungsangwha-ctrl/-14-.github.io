@@ -144,3 +144,13 @@ h2.big{font-size:24px;line-height:1.5;color:#1e3a5f;border-bottom:2px solid #1e3
 .subhead{margin:0 0 14px;color:#475569;font-size:17px;line-height:1.7}
 h3.subh{font-size:19px;color:#1e3a5f;margin:36px 0 10px;padding-left:10px;border-left:5px solid #1e3a5f;line-height:1.4}
 .sub details.doc{margin-bottom:0}
+/* 언론보도 카드 */
+.pcard{border-bottom:1px solid var(--line);padding:18px 0 22px}
+.pimg{display:block;background:#e2e8f0;aspect-ratio:16/10;overflow:hidden}
+.pimg img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:auto}
+.pcredit{margin:4px 0 12px;font-size:12px;color:#64748b;line-height:1.5}
+.ptitle{margin:12px 0 4px;font-size:20px;line-height:1.5}
+.ptitle a{color:#1e3a5f;text-decoration:underline;text-underline-offset:3px}
+.pmeta{margin:0 0 8px;font-size:14px;color:#475569}
+.psum{margin:0 0 14px;line-height:1.85}
+.pbtn{display:block;text-align:center;padding:14px;background:#1e3a5f;color:#fff;font-weight:800;font-size:17px;text-decoration:none}
