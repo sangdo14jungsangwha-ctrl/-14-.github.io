@@ -31,6 +31,7 @@ content:
             - {value: truth, label: 진실추적 탭}
       - {name: title, label: 제목, type: string, required: true}
       - {name: date, label: 날짜, type: date, required: true}
+      - {name: video, label: 동영상 링크 (유튜브 주소, 없으면 비워 두세요), type: string}
       - {name: body, label: 내용, type: rich-text}
   - name: qna
     label: 문의·답변

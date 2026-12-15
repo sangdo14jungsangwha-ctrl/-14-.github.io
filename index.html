@@ -39,6 +39,7 @@
 <section data-k="post"><h2>글</h2>
 {% assign articles = site.articles | where_exp: "x", "x.tab != 'truth'" | reverse %}
 {% for p in articles %}<details class="doc"{% if forloop.index < 3 %} open{% endif %}><summary>{% if p.status %}<span class="badge">{{ p.status | escape }}</span> {% endif %}{{ p.title | escape }}<time>{{ p.date | date: "%Y.%m.%d" }}</time></summary>
+{% if p.video and p.video != "" %}{% assign vid = p.video | split: "youtu.be/" | last | split: "v=" | last | split: "shorts/" | last | split: "&" | first | split: "?" | first %}<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ vid | escape }}" title="{{ p.title | escape }}" allowfullscreen></iframe></div>{% endif %}
 {{ p.content | markdownify | replace: 'src="/images/', img }}
 </details>
 {% endfor %}
@@ -75,6 +76,7 @@
 <div class="sub"><h3 class="subh">확인 요청·알림</h3>
 {% assign articles = site.articles | where: "tab", "truth" | reverse %}
 {% for p in articles %}<details class="doc"{% if forloop.index < 3 %} open{% endif %}><summary>{% if p.status %}<span class="badge">{{ p.status | escape }}</span> {% endif %}{{ p.title | escape }}<time>{{ p.date | date: "%Y.%m.%d" }}</time></summary>
+{% if p.video and p.video != "" %}{% assign vid = p.video | split: "youtu.be/" | last | split: "v=" | last | split: "shorts/" | last | split: "&" | first | split: "?" | first %}<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ vid | escape }}" title="{{ p.title | escape }}" allowfullscreen></iframe></div>{% endif %}
 {{ p.content | markdownify | replace: 'src="/images/', img }}
 </details>
 {% endfor %}
