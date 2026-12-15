@@ -50,7 +50,7 @@
 {% assign news = site.news | sort: "date" | reverse %}
 {% for p in news %}<details class="doc"{% if forloop.first %} open{% endif %}><summary>{{ p.title | escape }}<time>{{ p.date | date: "%Y.%m.%d" }} · {{ p.source | escape }}</time></summary>
 {{ p.content | markdownify | replace: 'src="/images/', img }}
-<p class="src">출처: {{ p.source | escape }} ({{ p.date | date: "%Y.%m.%d" }}) · <a href="{{ p.url }}" target="_blank" rel="noopener">원문 보기</a></p>
+<p class="src">출처: {{ p.source | escape }} ({{ p.date | date: "%Y.%m.%d" }}) · <a href="{{ p.link }}" target="_blank" rel="noopener">원문 보기</a></p>
 </details>
 {% else %}<p class="empty">아직 올라온 소식이 없습니다.</p>{% endfor %}
 </section>
@@ -58,12 +58,12 @@
 <p class="newsnote">상도14구역을 다룬 언론 보도를 2~3줄로 요약했습니다. 요약은 기사가 전한 내용이며, 익명·주장은 그렇다고 밝혔습니다. 자세한 내용은 사진이나 버튼을 눌러 원문에서 확인해 주세요.</p>
 {% assign press = site.press | sort: "date" | reverse %}
 {% for p in press %}<article class="pcard">
-{% if p.image and p.image != "" %}<a class="pimg" href="{{ p.url }}" target="_blank" rel="noopener"><img src="{{ p.image }}" alt="{{ p.title | escape }} 기사 사진" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.style.display='none'"></a>
+{% if p.image and p.image != "" %}<a class="pimg" href="{{ p.link }}" target="_blank" rel="noopener"><img src="{{ p.image }}" alt="{{ p.title | escape }} 기사 사진" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.style.display='none'"></a>
 <p class="pcredit">{{ p.image_credit | escape }}</p>{% endif %}
-<h3 class="ptitle"><a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.title | escape }}</a></h3>
+<h3 class="ptitle"><a href="{{ p.link }}" target="_blank" rel="noopener">{{ p.title | escape }}</a></h3>
 <p class="pmeta">{{ p.date | date: "%Y.%m.%d" }} · {{ p.source | escape }}</p>
 <p class="psum">{{ p.summary | escape }}</p>
-<a class="pbtn" href="{{ p.url }}" target="_blank" rel="noopener">기사 원문 보기 ▶</a>
+<a class="pbtn" href="{{ p.link }}" target="_blank" rel="noopener">기사 원문 보기 ▶</a>
 </article>
 {% else %}<p class="empty">아직 올라온 보도가 없습니다.</p>{% endfor %}
 </section>
@@ -86,7 +86,7 @@
 {% for p in truth %}<details class="doc"{% if forloop.first %} open{% endif %}><summary><span class="badge">{{ p.status | default: "확인 요청" | escape }}</span> {{ p.title | escape }}<time>{{ p.date | date: "%Y.%m.%d" }}</time></summary>
 {% if p.claim and p.claim != "" %}<p class="q"><b>확인하려는 내용:</b> {{ p.claim | escape }}</p>{% endif %}
 {{ p.content | markdownify | replace: 'src="/images/', img }}
-{% if p.url and p.url != "" %}<p class="src">근거: {{ p.source | default: "자료" | escape }} · <a href="{{ p.url }}" target="_blank" rel="noopener">원문 보기</a></p>{% endif %}
+{% if p.link and p.link != "" %}<p class="src">근거: {{ p.source | default: "자료" | escape }} · <a href="{{ p.link }}" target="_blank" rel="noopener">원문 보기</a></p>{% endif %}
 </details>
 {% else %}<p class="empty">아직 올라온 항목이 없습니다.</p>{% endfor %}
 </div>
@@ -117,7 +117,9 @@ document.querySelectorAll('section').forEach(s=>s.hidden=b.dataset.f!=='all'&&s.
 <div id="pop-g" class="pop" role="dialog" aria-modal="true" aria-labelledby="pop-g-t" hidden>
 <div class="pop-box">
 <h2 id="pop-g-t">{{ site.data.popup.greeting_title | escape }}</h2>
-<div class="pop-body pre">{{ site.data.popup.greeting_body | escape }}</div>
+{% capture nl %}
+{% endcapture %}{% assign nl2 = nl | append: nl %}{% assign gparas = site.data.popup.greeting_body | split: nl2 %}{% assign gdix = gparas.size | minus: 1 %}
+<div class="pop-body pre">{% for para in gparas %}{% assign glines = para | split: nl %}<div class="gp{% if forloop.first %} gfirst{% endif %}{% if forloop.last %} gsign{% elsif forloop.index == gdix %} gdate{% endif %}">{% for line in glines %}<div class="gl{% assign c2 = line | slice: 1, 1 %}{% if c2 == "." %} gli{% endif %}">{{ line | escape }}</div>{% endfor %}</div>{% endfor %}</div>
 <div class="pop-btns"><button type="button" data-today>오늘 하루 보지 않기</button><button type="button" data-close class="main">닫기</button></div>
 </div></div>
 {% endif %}
