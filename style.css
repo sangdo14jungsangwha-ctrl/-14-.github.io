@@ -38,3 +38,29 @@ header.top .ttl{flex:1;min-width:0}
 .askbtn.kk{background:#fee500;color:#191600;border:1px solid #d9c400}
 .q{color:var(--sub);margin:8px 0}.a{border-top:1px dashed var(--line);padding-top:8px}
 nav button{white-space:nowrap;font-size:15px;padding-left:0;padding-right:0}
+/* 중요 공지: 안내문(PDF) 서식 */
+details.pin{background:#fff;border:0;border-left:0;padding:6px 0 14px;border-bottom:1px solid var(--line)}
+details.pin>summary{list-style:none;font-weight:400;display:block;margin-bottom:4px}
+details.pin>summary::-webkit-details-marker{display:none}
+details.pin>summary::before{content:none}
+.kicker{display:block;color:#1e3a5f;font-size:13px;font-weight:700;letter-spacing:-.2px}
+.ttl2{display:block;color:#0f172a;font-size:27px;font-weight:800;line-height:1.35;margin:4px 0 2px;letter-spacing:-.5px}
+.sub2{display:block;color:#475569;font-size:15px;margin-bottom:6px}
+details.pin time{color:#475569;font-size:13px}
+.pin .greet{color:#1e3a5f;font-weight:700;border-top:2px solid #1e3a5f;border-bottom:1px solid #1e3a5f;padding:8px 0;margin:12px 0 16px}
+.pin .callout{background:#f8fafc;border-left:4px solid #8b2635;padding:12px 14px;margin:16px 0}
+.pin .callout strong:first-child{color:#8b2635}
+.pin .doc h3,.pin h3{color:#1e293b;font-size:18px;font-weight:800;margin:30px 0 8px}
+.pin p,.pin li{color:#0f172a}
+.pin table{display:table;width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+.pin th{background:#1e3a5f;color:#fff;border:1px solid #1e3a5f;padding:8px 6px;text-align:center}
+.pin td{border:1px solid #cbd5e1;padding:7px 6px;background:#fff;text-align:center;color:#1e293b}
+.pin tbody tr:nth-child(even) td{background:#f1f5f9}
+.pin td:first-child{font-weight:700;background:#f1f5f9;min-width:90px}
+.pin td strong{color:#8b2635}
+.pin .closing{border-top:2px solid #1e3a5f;margin-top:26px;padding-top:6px}
+.pin .sign{text-align:right;color:#1e3a5f;margin-top:16px}
+.qrblock{display:flex;align-items:center;gap:16px;margin:28px 0 12px;flex-wrap:wrap}
+.qrblock img{width:150px;height:150px;border:1px solid var(--line);padding:4px;background:#fff;margin:0}
+.qrblock p{flex:1;min-width:180px;margin:0;color:#334155;font-size:15px}
+.pin img.qr{display:none}
