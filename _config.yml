@@ -9,6 +9,10 @@ collections:
     output: false
   news:
     output: false
+  press:
+    output: false
+  truth:
+    output: false
   qna:
     output: false
 exclude:

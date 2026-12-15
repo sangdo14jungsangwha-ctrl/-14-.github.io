@@ -135,3 +135,8 @@ h2{margin:40px 0 16px;font-size:22px}
 .pin td:first-child{font-size:13px;min-width:0;width:27%;padding-left:6px;padding-right:6px}
 .pin td:last-child{font-size:12.5px;text-align:left;padding-left:8px;padding-right:6px;line-height:1.45}
 .pin th:last-child{padding-left:4px}
+/* 탭이 많아져서 옆으로 밀어서 볼 수 있게 */
+nav{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;padding-left:14px;padding-right:14px}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:#8b2635;padding:1px 7px;margin-right:4px;vertical-align:middle}
