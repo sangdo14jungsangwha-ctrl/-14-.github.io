@@ -3,7 +3,7 @@ media:
   output: /images
 content:
   - name: notices
-    label: 중요 공지
+    label: 공지
     type: collection
     path: _notices
     filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
@@ -16,7 +16,7 @@ content:
       - {name: kakao, label: 카카오톡 입장 버튼 붙이기, type: boolean}
       - {name: body, label: 내용, type: rich-text}
   - name: articles
-    label: 새 글
+    label: 글
     type: collection
     path: _articles
     filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
@@ -26,17 +26,6 @@ content:
       - {name: date, label: 날짜, type: date, required: true}
       - {name: video, label: 동영상 링크 (유튜브 주소, 없으면 비워 두세요), type: string}
       - {name: body, label: 내용, type: rich-text}
-  - name: qna
-    label: 문의·답변
-    type: collection
-    path: _qna
-    filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
-    format: yaml-frontmatter
-    fields:
-      - {name: title, label: 질문 제목 (한 줄 요약, 이름·연락처 쓰지 않기), type: string, required: true}
-      - {name: date, label: 날짜, type: date, required: true}
-      - {name: question, label: 질문 내용 (개인정보 빼고 정리), type: text}
-      - {name: body, label: 답변, type: rich-text}
   - name: news
     label: 소식
     type: collection
@@ -49,22 +38,8 @@ content:
       - {name: source, label: 출처 (예 한국경제), type: string, required: true}
       - {name: link, label: 원문 주소, type: string, required: true}
       - {name: body, label: 요약 (확인 안 된 내용은 그렇다고 적기), type: rich-text}
-  - name: press
-    label: 언론보도
-    type: collection
-    path: _press
-    filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
-    format: yaml-frontmatter
-    fields:
-      - {name: title, label: 기사 제목, type: string, required: true}
-      - {name: date, label: 기사 날짜, type: date, required: true}
-      - {name: source, label: 언론사 (예 이투데이), type: string, required: true}
-      - {name: link, label: 기사 주소 (링크 버튼으로 연결됨), type: string, required: true}
-      - {name: summary, label: 요약 2~3줄 (사실·의견·주장을 구분해 적기), type: text, required: true}
-      - {name: image, label: 기사 대표 사진 주소 (선택, 사진 파일을 올리지 않고 기사 쪽 주소만 연결), type: string}
-      - {name: image_credit, label: 사진 출처 문구 (예 사진 이투데이 기사), type: string}
   - name: truth
-    label: 진실추적 글
+    label: 진실추적
     type: collection
     path: _truth
     filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
@@ -82,6 +57,31 @@ content:
       - {name: link, label: 근거 주소 (있으면), type: string}
       - {name: video, label: 동영상 링크 (유튜브 주소, 없으면 비워 두세요), type: string}
       - {name: body, label: 내용 (사실과 의문을 나누고 근거를 적기), type: rich-text}
+  - name: press
+    label: 언론보도
+    type: collection
+    path: _press
+    filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
+    format: yaml-frontmatter
+    fields:
+      - {name: title, label: 기사 제목, type: string, required: true}
+      - {name: date, label: 기사 날짜, type: date, required: true}
+      - {name: source, label: 언론사 (예 이투데이), type: string, required: true}
+      - {name: link, label: 기사 주소 (링크 버튼으로 연결됨), type: string, required: true}
+      - {name: summary, label: 요약 2~3줄 (사실·의견·주장을 구분해 적기), type: text, required: true}
+      - {name: image, label: 기사 대표 사진 주소 (선택, 사진 파일을 올리지 않고 기사 쪽 주소만 연결), type: string}
+      - {name: image_credit, label: 사진 출처 문구 (예 사진 이투데이 기사), type: string}
+  - name: qna
+    label: 문의/익명제보
+    type: collection
+    path: _qna
+    filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
+    format: yaml-frontmatter
+    fields:
+      - {name: title, label: 질문 제목 (한 줄 요약, 이름·연락처 쓰지 않기), type: string, required: true}
+      - {name: date, label: 날짜, type: date, required: true}
+      - {name: question, label: 질문 내용 (개인정보 빼고 정리), type: text}
+      - {name: body, label: 답변, type: rich-text}
   - name: videos
     label: 동영상
     type: file
@@ -116,7 +116,8 @@ content:
     fields:
       - {name: title, label: 홈페이지 이름, type: string, required: true}
       - {name: subtitle, label: 소개 문구, type: string}
-      - {name: contact, label: 문의 연락처, type: string}
+      - {name: contact, label: 화면 맨 아래 문의 표시 (이메일 또는 전화), type: string}
+      - {name: contact_email, label: 문의 받을 이메일 주소 (이메일로 문의하기 버튼에 연결, 비우면 버튼 숨김), type: string}
       - {name: kakao, label: 카카오톡 소통방 주소, type: string}
       - {name: form_url, label: 문의 접수 구글폼 주소 (없으면 비워 두기), type: string}
       - {name: tip_form_url, label: 익명제보 접수 구글폼 주소 (없으면 비워 두기), type: string}

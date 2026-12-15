@@ -191,3 +191,9 @@ h3.subh{font-size:19px;color:#1e3a5f;margin:36px 0 10px;padding-left:10px;border
 .tiplist{margin:0 0 1.4em;padding-left:1.2em}
 .tiplist li{margin:0 0 .6em;line-height:1.7}
 .subh2{font-size:16px;margin:1.2em 0 .6em;color:#1e3a5f}
+
+/* 탭 아이콘 */
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+nav button,.homebtn{display:inline-flex;align-items:center;gap:5px}
+nav button[aria-pressed=true]{background:#eef1f6;border-radius:8px 8px 0 0}
+.askbtn.ml{background:#fff;color:#1e3a5f;border:2px solid #1e3a5f}
