@@ -82,3 +82,34 @@ body.protect input,body.protect textarea{-webkit-user-select:text;user-select:te
 body.wm::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;opacity:.07;
 background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='200'><text x='20' y='120' font-size='26' font-weight='700' fill='%231e3a5f' transform='rotate(-25 130 100)' font-family='sans-serif'>무단 유출 금지</text></svg>")}
 @media print{body.protect{display:none}}
+/* 가독성: 문단 간격·줄 간격·정렬 */
+body{font-size:17px;line-height:1.85;letter-spacing:-.015em;text-align:left;word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+.wrap{max-width:680px;padding:0 20px}
+.doc p,.doc li{text-wrap:wrap}
+.doc p{margin:0 0 1.15em}
+.doc>p:last-child,.doc .a p:last-child{margin-bottom:.4em}
+.doc h3,.pin .doc h3,.pin h3{margin:2.1em 0 .6em;line-height:1.5}
+.doc ul,.doc ol{margin:0 0 1.2em;padding-left:1.4em}
+.doc li{margin-bottom:.7em;line-height:1.8}
+.doc li:last-child{margin-bottom:0}
+.doc blockquote{margin:0 0 1.15em;padding-left:1em;border-left:3px solid var(--line)}
+.doc img{margin:1.2em auto}
+.pin .greet{margin:1em 0 1.3em;line-height:1.7}
+.pin .callout{margin:1.4em 0;padding:14px 16px}
+.pin .callout p{margin:0}
+.pin .closing{margin-top:2em}
+.pin .sign{margin-top:1.4em}
+.doc table{margin:1.2em 0 1.4em;line-height:1.6}
+.tb table,.pin table{line-height:1.6}
+details{padding:14px 2px}
+summary{line-height:1.6}
+details time{margin-top:2px}
+details[open]>summary{margin-bottom:.8em}
+.newsnote{line-height:1.7;margin-bottom:12px}
+.src{margin:1em 0 .2em;line-height:1.7}
+.qrblock p{line-height:1.7}
+.empty{line-height:1.7}
+h2{margin:34px 0 12px}
+.pin table{display:table;table-layout:auto;font-size:13px;width:100%}
+.pin th,.pin td{padding:7px 4px;min-width:0;word-break:keep-all;line-height:1.5}
+.pin td:first-child{min-width:64px}
