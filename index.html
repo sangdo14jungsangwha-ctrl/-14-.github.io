@@ -78,5 +78,28 @@ document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-pressed'
 document.querySelectorAll('section').forEach(s=>s.hidden=b.dataset.f!=='all'&&s.dataset.k!==b.dataset.f);
 });
 </script>
+{% if site.data.popup.enabled %}
+<div id="pop" class="pop" role="dialog" aria-modal="true" aria-labelledby="pop-t" hidden>
+<div class="pop-box">
+<h2 id="pop-t">{{ site.data.popup.title | escape }}</h2>
+<div class="pop-body">{{ site.data.popup.body | markdownify }}</div>
+<div class="pop-btns"><button type="button" id="pop-today">오늘 하루 보지 않기</button><button type="button" id="pop-close" class="main">닫기</button></div>
+</div></div>
+<script>
+(function(){
+var p=document.getElementById('pop');if(!p)return;
+var ver='{{ site.data.popup.version | default: "1" | escape }}',key='sd14-popup',d=new Date(),
+today=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+try{if(localStorage.getItem(key)===today+'|'+ver)return}catch(e){}
+function open(){p.hidden=false;document.getElementById('pop-close').focus();document.body.style.overflow='hidden'}
+function close(){p.hidden=true;document.body.style.overflow=''}
+document.getElementById('pop-close').onclick=close;
+document.getElementById('pop-today').onclick=function(){try{localStorage.setItem(key,today+'|'+ver)}catch(e){}close()};
+p.addEventListener('click',function(e){if(e.target===p)close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden)close()});
+open();
+})();
+</script>
+{% endif %}
 </body>
 </html>

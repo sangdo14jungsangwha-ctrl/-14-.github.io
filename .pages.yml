@@ -60,6 +60,15 @@ content:
         fields:
           - {name: title, label: 제목, type: string, required: true}
           - {name: url, label: 유튜브 주소, type: string, required: true}
+  - name: popup
+    label: 첫 화면 팝업 안내
+    type: file
+    path: _data/popup.yml
+    fields:
+      - {name: enabled, label: 팝업 보이기 (끄면 팝업이 나오지 않음), type: boolean}
+      - {name: title, label: 팝업 제목, type: string}
+      - {name: body, label: 팝업 내용, type: text}
+      - {name: version, label: 내용을 바꾼 뒤 모두에게 다시 보이려면 숫자를 올리세요 (예 1→2), type: string}
   - name: site
     label: 홈페이지 설정
     type: file
