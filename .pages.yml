@@ -23,6 +23,17 @@ content:
       - {name: title, label: 제목, type: string, required: true}
       - {name: date, label: 날짜, type: date, required: true}
       - {name: body, label: 내용, type: rich-text}
+  - name: qna
+    label: 문의·답변
+    type: collection
+    path: _qna
+    filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
+    format: yaml-frontmatter
+    fields:
+      - {name: title, label: 질문 제목 (한 줄 요약, 이름·연락처 쓰지 않기), type: string, required: true}
+      - {name: date, label: 날짜, type: date, required: true}
+      - {name: question, label: 질문 내용 (개인정보 빼고 정리), type: text}
+      - {name: body, label: 답변, type: rich-text}
   - name: videos
     label: 동영상
     type: file
@@ -56,3 +67,4 @@ content:
       - {name: subtitle, label: 소개 문구, type: string}
       - {name: contact, label: 문의 연락처, type: string}
       - {name: kakao, label: 카카오톡 소통방 주소, type: string}
+      - {name: form_url, label: 문의 접수 구글폼 주소 (없으면 비워 두기), type: string}

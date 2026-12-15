@@ -7,5 +7,7 @@ collections:
     output: false
   articles:
     output: false
+  qna:
+    output: false
 exclude:
   - README.md
