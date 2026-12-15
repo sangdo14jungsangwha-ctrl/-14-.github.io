@@ -119,3 +119,6 @@ content:
       - {name: contact, label: 문의 연락처, type: string}
       - {name: kakao, label: 카카오톡 소통방 주소, type: string}
       - {name: form_url, label: 문의 접수 구글폼 주소 (없으면 비워 두기), type: string}
+      - {name: tip_form_url, label: 익명제보 접수 구글폼 주소 (없으면 비워 두기), type: string}
+      - {name: tip_intro, label: 익명제보 탭 맨 위 안내 문구, type: text}
+      - {name: tip_notice, label: 익명제보 유의사항 (한 줄에 하나씩), type: text}
