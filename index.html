@@ -85,28 +85,23 @@
 </div>
 </section>
 <section data-k="qna"><h2>문의/익명제보</h2>
-<div class="sub"><h3 class="subh">문의·답변</h3>
-<div class="ask"><p><b>궁금한 점이나 확인이 필요한 내용을 보내 주세요.</b> 접수된 질문은 정상화추진위원회에서 확인한 뒤, 개인정보를 뺀 내용으로 아래에 답변을 올립니다.</p>
+<div class="ask"><p><b>궁금한 점이나 확인이 필요한 내용을 보내 주세요.</b> 접수된 내용은 정상화추진위원회에서 확인한 뒤, 개인정보를 뺀 내용으로 아래에 답변을 올립니다.</p>
+{% if site.data.site.contact_email and site.data.site.contact_email != "" %}<div class="mailbox"><span class="mlab">문의 이메일</span><a class="mailaddr copyok" href="mailto:{{ site.data.site.contact_email }}?subject=%5B%EB%AC%B8%EC%9D%98%5D">{{ site.data.site.contact_email | escape }}</a><button type="button" class="mailcopy" data-copy="{{ site.data.site.contact_email | escape }}">주소 복사</button></div>
+<p class="note">이메일 문의는 보내시는 분의 메일 주소가 정상화추진위원회에 보입니다.</p>{% endif %}
 {% if site.data.site.form_url and site.data.site.form_url != "" %}<a class="askbtn" href="{{ site.data.site.form_url }}" target="_blank" rel="noopener">문의하기 (온라인 접수)</a>
 <p class="note">접수 시 이름·연락처 등을 입력하시면 문의 확인과 답변 안내에만 사용하고, 답변이 끝나면 지체 없이 파기합니다. 입력하지 않으셔도 문의하실 수 있습니다. 답변 글에는 이름과 연락처를 싣지 않습니다.</p>{% endif %}
-{% if site.data.site.contact_email and site.data.site.contact_email != "" %}<a class="askbtn ml" href="mailto:{{ site.data.site.contact_email }}?subject=%5B%EB%AC%B8%EC%9D%98%5D">이메일로 문의하기</a>
-<p class="note">이메일 문의는 보내시는 분의 메일 주소가 정상화추진위원회에 보입니다. 이름과 연락처를 밝히지 않고 알리고 싶은 내용은 아래 익명제보 양식을 이용해 주세요.</p>{% endif %}
-<a class="askbtn kk" href="{{ site.data.site.kakao }}" target="_blank" rel="noopener">카카오톡 소통방에서 문의하기</a></div>
+<p class="anon"><b>이름을 밝히지 않고 알리고 싶다면</b> 익명제보 양식을 이용해 주세요. {{ site.data.site.tip_intro | escape }}</p>
+{% if site.data.site.tip_form_url and site.data.site.tip_form_url != "" %}<a class="askbtn" href="{{ site.data.site.tip_form_url }}" target="_blank" rel="noopener">익명으로 제보하기 (온라인 접수)</a>{% else %}<p class="note">익명제보 접수 양식은 준비 중입니다.</p>{% endif %}</div>
+{% assign tipnotes = site.data.site.tip_notice | split: "
+" %}
+<p class="tiphead">제보 전에 읽어 주세요</p>
+<ul class="tiplist">{% for l in tipnotes %}{% assign t = l | strip %}{% if t != "" %}<li>{{ t | escape }}</li>{% endif %}{% endfor %}</ul>
 {% assign qna = site.qna | reverse %}
 {% for p in qna %}<details class="doc"><summary>Q. {{ p.title | escape }}<time>{{ p.date | date: "%Y.%m.%d" }}{% if p.answered == false %} · 답변 준비 중{% endif %}</time></summary>
 {% if p.question and p.question != "" %}<p class="q">{{ p.question | escape | newline_to_br }}</p>{% endif %}
 <div class="a"><b>A. 답변</b>{{ p.content | markdownify | replace: 'src="/images/', img }}</div>
 </details>
 {% else %}<p class="empty">아직 올라온 답변이 없습니다.</p>{% endfor %}
-</div>
-<div class="sub"><h3 class="subh">익명제보</h3>
-<div class="ask"><p><b>{{ site.data.site.tip_intro | default: "확인이 필요한 내용을 알려 주세요." | escape }}</b></p>
-{% if site.data.site.tip_form_url and site.data.site.tip_form_url != "" %}<a class="askbtn" href="{{ site.data.site.tip_form_url }}" target="_blank" rel="noopener">익명으로 제보하기 (온라인 접수)</a>{% else %}<p class="note">익명제보 접수 양식을 준비하고 있습니다. 준비가 끝나면 이 자리에 접수 버튼이 나타납니다.</p>{% endif %}</div>
-{% assign tipnotes = site.data.site.tip_notice | split: "
-" %}
-<h4 class="subh2">제보 전에 읽어 주세요</h4>
-<ul class="tiplist">{% for l in tipnotes %}{% assign t = l | strip %}{% if t != "" %}<li>{{ t | escape }}</li>{% endif %}{% endfor %}</ul>
-</div>
 </section>
 {% if site.data.site.contact and site.data.site.contact != "" %}<footer>문의: {{ site.data.site.contact | escape }}</footer>{% endif %}
 </div>
@@ -165,7 +160,7 @@ show();
 var b=document.body;
 function ok(t){return t&&t.closest&&t.closest('a,button,input,textarea,select')}
 ['contextmenu','copy','cut','dragstart','selectstart'].forEach(function(ev){
-document.addEventListener(ev,function(e){if(ev==='contextmenu'&&ok(e.target))return;e.preventDefault()});
+document.addEventListener(ev,function(e){var n=e.target&&e.target.nodeType===3?e.target.parentNode:e.target;if(n&&n.closest&&n.closest('.copyok'))return;if(ev==='contextmenu'&&ok(e.target))return;e.preventDefault()});
 });
 })();
 </script>
@@ -183,5 +178,7 @@ items.forEach(function(p){var li=document.createElement('li'),a=document.createE
 a.addEventListener('click',function(e){e.preventDefault();if(p[0].tagName==='DETAILS')p[0].open=true;p[0].scrollIntoView({behavior:'smooth',block:'start'})});li.appendChild(a);ul.appendChild(li)});
 box.appendChild(ul);var h2=sec.querySelector('h2');h2.parentNode.insertBefore(box,h2.nextSibling)})})();
 </script>
+<script>document.querySelectorAll('.mailcopy').forEach(function(b){b.addEventListener('click',function(){var t=b.dataset.copy;function done(){b.textContent='복사됨';setTimeout(function(){b.textContent='주소 복사'},1500)}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){prompt('주소를 길게 눌러 복사하세요',t)})}else{prompt('주소를 길게 눌러 복사하세요',t)}})});</script>
 </body>
 </html>
