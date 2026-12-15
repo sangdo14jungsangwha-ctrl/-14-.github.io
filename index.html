@@ -24,7 +24,7 @@
 <header class="top"><div class="ttl"><h1>{{ site.data.site.title | escape }}</h1><p>{{ site.data.site.subtitle | escape }}</p></div>
 <a class="hq" href="{{ site.data.site.kakao }}" target="_blank" rel="noopener" aria-label="카카오톡 소통방 입장"><img src="{{ '/images/kakao-qr.png' | relative_url }}" alt="카카오톡 소통방 QR코드"><span>상도14구역<br>정추위 소통방</span></a></header>
 <nav aria-label="보기">
-<button data-f="all" aria-pressed="true">전체</button><button data-f="notice" aria-pressed="false">공지</button><button data-f="post" aria-pressed="false">글</button><button data-f="video" aria-pressed="false">영상</button><button data-f="news" aria-pressed="false">소식</button><button data-f="press" aria-pressed="false">언론보도</button><button data-f="truth" aria-pressed="false">진실추적</button><button data-f="qna" aria-pressed="false">문의·답변</button>
+<button data-f="all" aria-pressed="true">전체</button><button data-f="notice" aria-pressed="false">공지</button><button data-f="news" aria-pressed="false">소식</button><button data-f="press" aria-pressed="false">언론보도</button><button data-f="truth" aria-pressed="false">진실추적</button><button data-f="qna" aria-pressed="false">문의·답변</button>
 </nav>
 <section data-k="notice"><h2>중요 공지</h2>
 {% assign notices = site.notices | reverse %}
@@ -35,18 +35,6 @@
 <a class="kakao" href="{{ site.data.site.kakao }}" target="_blank" rel="noopener">카카오톡 소통방 입장</a>{% endif %}
 </details>
 {% endfor %}
-</section>
-<section data-k="post"><h2>새 글</h2>
-{% assign articles = site.articles | reverse %}
-{% for p in articles %}<details class="doc"{% if forloop.index < 3 %} open{% endif %}><summary>{{ p.title | escape }}<time>{{ p.date | date: "%Y.%m.%d" }}</time></summary>
-{{ p.content | markdownify | replace: 'src="/images/', img }}
-</details>
-{% endfor %}
-</section>
-<section data-k="video"><h2>동영상</h2>
-{% for v in site.data.videos.items %}{% assign id = v.url | split: "youtu.be/" | last | split: "v=" | last | split: "shorts/" | last | split: "&" | first | split: "?" | first %}
-<div class="video"><p>{{ v.title | escape }}</p><iframe src="https://www.youtube-nocookie.com/embed/{{ id | escape }}" title="{{ v.title | escape }}" allowfullscreen></iframe></div>
-{% else %}<p class="empty">등록된 영상이 없습니다.</p>{% endfor %}
 </section>
 <section data-k="news"><h2>소식</h2>
 <p class="newsnote">서울시 정책과 상도14구역 관련 보도를 정리했습니다. 출처와 날짜를 함께 적었고, 확인되지 않은 내용은 그렇다고 밝혔습니다.</p>
@@ -69,6 +57,21 @@
 <section data-k="truth"><h2 class="big">「정상화추진위원회가 밝혀낸 진실」</h2>
 <p class="subhead">상도14구역 재개발의 투명성, 책임성, 소유주의 알 권리</p>
 <p class="newsnote">확인된 사실과 확인이 필요한 사항을 구분해 근거와 함께 정리합니다. 근거가 없는 내용은 단정하지 않고 "확인 요청"으로 표시하며, 특정인을 비난하려는 것이 아니라 투명한 사업 진행을 위한 확인입니다.</p>
+<div class="sub"><h3 class="subh">글 (확인 요청·알림)</h3>
+{% assign articles = site.articles | reverse %}
+{% for p in articles %}<details class="doc"{% if forloop.index < 3 %} open{% endif %}><summary>{{ p.title | escape }}<time>{{ p.date | date: "%Y.%m.%d" }}</time></summary>
+{{ p.content | markdownify | replace: 'src="/images/', img }}
+</details>
+{% endfor %}
+</div>
+
+<div class="sub"><h3 class="subh">영상</h3>
+{% for v in site.data.videos.items %}{% assign id = v.url | split: "youtu.be/" | last | split: "v=" | last | split: "shorts/" | last | split: "&" | first | split: "?" | first %}
+<div class="video"><p>{{ v.title | escape }}</p><iframe src="https://www.youtube-nocookie.com/embed/{{ id | escape }}" title="{{ v.title | escape }}" allowfullscreen></iframe></div>
+{% else %}<p class="empty">등록된 영상이 없습니다.</p>{% endfor %}
+</div>
+
+<div class="sub"><h3 class="subh">추적 기록</h3>
 {% assign truth = site.truth | sort: "date" | reverse %}
 {% for p in truth %}<details class="doc"{% if forloop.first %} open{% endif %}><summary><span class="badge">{{ p.status | default: "확인 요청" | escape }}</span> {{ p.title | escape }}<time>{{ p.date | date: "%Y.%m.%d" }}</time></summary>
 {% if p.claim and p.claim != "" %}<p class="q"><b>확인하려는 내용:</b> {{ p.claim | escape }}</p>{% endif %}
@@ -76,6 +79,7 @@
 {% if p.url and p.url != "" %}<p class="src">근거: {{ p.source | default: "자료" | escape }} · <a href="{{ p.url }}" target="_blank" rel="noopener">원문 보기</a></p>{% endif %}
 </details>
 {% else %}<p class="empty">아직 올라온 항목이 없습니다.</p>{% endfor %}
+</div>
 </section>
 <section data-k="qna"><h2>문의·답변</h2>
 <div class="ask"><p><b>궁금한 점이나 확인이 필요한 내용을 보내 주세요.</b> 접수된 질문은 정상화추진위원회에서 확인한 뒤, 개인정보를 뺀 내용으로 아래에 답변을 올립니다.</p>
