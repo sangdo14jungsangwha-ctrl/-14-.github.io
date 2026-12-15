@@ -1,0 +1,53 @@
+---
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ site.data.site.title | escape }}</title>
+<link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+</head>
+<body>
+{% capture img %}src="{{ '/images/' | relative_url }}{% endcapture %}
+<div class="wrap">
+<header><h1>{{ site.data.site.title | escape }}</h1><p>{{ site.data.site.subtitle | escape }}</p></header>
+<nav aria-label="보기">
+<button data-f="all" aria-pressed="true">전체</button><button data-f="notice" aria-pressed="false">공지</button><button data-f="post" aria-pressed="false">글</button><button data-f="video" aria-pressed="false">영상</button><button data-f="photo" aria-pressed="false">사진</button>
+</nav>
+<section data-k="notice"><h2>중요 공지</h2>
+{% assign notices = site.notices | reverse %}
+{% for p in notices %}<details class="pin doc"{% if forloop.first %} open{% endif %}><summary>{{ p.title | escape }}<time>{{ p.date | date: "%Y.%m.%d" }}</time></summary>
+{{ p.content | markdownify | replace: 'src="/images/', img }}
+{% if p.kakao %}<img class="qr" alt="카카오톡 소통방 QR코드" src="{{ '/images/kakao-qr.png' | relative_url }}">
+<a class="kakao" href="{{ site.data.site.kakao }}" target="_blank" rel="noopener">카카오톡 소통방 입장</a>{% endif %}
+</details>
+{% endfor %}
+</section>
+<section data-k="post"><h2>새 글</h2>
+{% assign articles = site.articles | reverse %}
+{% for p in articles %}<details class="doc"{% if forloop.index < 3 %} open{% endif %}><summary>{{ p.title | escape }}<time>{{ p.date | date: "%Y.%m.%d" }}</time></summary>
+{{ p.content | markdownify | replace: 'src="/images/', img }}
+</details>
+{% endfor %}
+</section>
+<section data-k="video"><h2>동영상</h2>
+{% for v in site.data.videos.items %}{% assign id = v.url | split: "youtu.be/" | last | split: "v=" | last | split: "shorts/" | last | split: "&" | first | split: "?" | first %}
+<div class="video"><p>{{ v.title | escape }}</p><iframe src="https://www.youtube-nocookie.com/embed/{{ id | escape }}" title="{{ v.title | escape }}" allowfullscreen></iframe></div>
+{% else %}<p class="empty">등록된 영상이 없습니다.</p>{% endfor %}
+</section>
+<section data-k="photo"><h2>사진</h2>
+<div class="grid">{% for x in site.data.photos.items %}<figure><a href="{{ x.image | relative_url }}"><img src="{{ x.image | relative_url }}" alt="{{ x.caption | escape }}"></a><figcaption>{{ x.caption | escape }}</figcaption></figure>{% endfor %}</div>
+{% if site.data.photos.items == empty or site.data.photos.items.size == 0 %}<p class="empty">등록된 사진이 없습니다.</p>{% endif %}
+</section>
+{% if site.data.site.contact and site.data.site.contact != "" %}<footer>문의: {{ site.data.site.contact | escape }}</footer>{% endif %}
+</div>
+<script>
+document.querySelector('nav').addEventListener('click',e=>{
+const b=e.target.closest('button');if(!b)return;
+document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+document.querySelectorAll('section').forEach(s=>s.hidden=b.dataset.f!=='all'&&s.dataset.k!==b.dataset.f);
+});
+</script>
+</body>
+</html>

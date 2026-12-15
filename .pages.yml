@@ -1,38 +1,58 @@
-media: media
+media:
+  input: images
+  output: /images
 content:
-  - name: posts
-    label: Posts
+  - name: notices
+    label: 중요 공지
     type: collection
-    path: _posts
-    view:
-      fields: [ cover, title ]
+    path: _notices
+    filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
+    format: yaml-frontmatter
     fields:
-      - { name: layout, type: string, hidden: true, default: post }
-      - { name: cover, label: Cover image, type: image }
-      - { name: title, label: Title, type: string, required: true }
-      - { name: categories, label: Categories, type: select, options: { values: [ "misc", "junk" ] } }
-      - { name: author, label: Authors, type: string, list: true }
-      - { name: meta, label: Meta, type: string }
-      - { name: body, label: Body, type: rich-text }
-  - name: config
-    label: Jekyll config
+      - {name: title, label: 제목, type: string, required: true}
+      - {name: date, label: 날짜, type: date, required: true}
+      - {name: kakao, label: 카카오톡 입장 버튼 붙이기, type: boolean}
+      - {name: body, label: 내용, type: rich-text}
+  - name: articles
+    label: 새 글
+    type: collection
+    path: _articles
+    filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
+    format: yaml-frontmatter
+    fields:
+      - {name: title, label: 제목, type: string, required: true}
+      - {name: date, label: 날짜, type: date, required: true}
+      - {name: body, label: 내용, type: rich-text}
+  - name: videos
+    label: 동영상
     type: file
-    path: _config.yml
+    path: _data/videos.yml
     fields:
-      - { name: title, label: Title, type: string, required: true }
-      - name: author
-        label: Author
+      - name: items
+        label: 영상 목록
         type: object
+        list: true
         fields:
-          - { name: name, label: Name, type: string }
-          - { name: email, label: Email, type: string, pattern: "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$" }
-      - { name: description, label: Description, type: string }
-      - { name: theme, label: Theme, type: string }
-      - { name: plugins, label: Plugins, type: string, list: true }
-      - { name: header_pages, label: Header pages, type: string, list: true }
-      - name: minima
-        label: Minima settings
-        description: Minima specific settings, which are only available from Minima 3.0 onward.
+          - {name: title, label: 제목, type: string, required: true}
+          - {name: url, label: 유튜브 주소, type: string, required: true}
+  - name: photos
+    label: 사진
+    type: file
+    path: _data/photos.yml
+    fields:
+      - name: items
+        label: 사진 목록
         type: object
+        list: true
         fields:
-          - { name: skin, label: Skin, type: select, options: { values: [ "classic", "dark", "auto", "solarized-light", "solarized-dark", "solarized" ] } }
+          - {name: image, label: 사진, type: image, required: true}
+          - {name: caption, label: 설명, type: string}
+  - name: site
+    label: 홈페이지 설정
+    type: file
+    path: _data/site.yml
+    fields:
+      - {name: title, label: 홈페이지 이름, type: string, required: true}
+      - {name: subtitle, label: 소개 문구, type: string}
+      - {name: contact, label: 문의 연락처, type: string}
+      - {name: kakao, label: 카카오톡 소통방 주소, type: string}

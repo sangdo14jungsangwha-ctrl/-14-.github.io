@@ -1,13 +1,11 @@
-title: 상도14구역 정상화추진협의회
-author:
-  name: GitHub User
-  email: your-email@domain.com
+title: 상도14구역 정상화추진위원회
 description: 상도14구역 재개발 지역의 신속하고 지연없는 사업 진행을 원하는 곳
-theme: minima
-plugins:
-  - jekyll-feed
-  - jekyll-seo-tag
-header_pages:
-  - about.md
-minima:
-  skin: auto
+timezone: Asia/Seoul
+future: true
+collections:
+  notices:
+    output: false
+  articles:
+    output: false
+exclude:
+  - README.md
