@@ -168,5 +168,17 @@ document.addEventListener(ev,function(e){if(ev==='contextmenu'&&ok(e.target))ret
 </script>
 {% endif %}
 <script>document.querySelectorAll('.doc img:not(.qrbig)').forEach(function(i){i.style.cursor='zoom-in';i.addEventListener('click',function(){window.open(i.src,'_blank')})});</script>
+<script>
+(function(){var n=0;document.querySelectorAll('section[data-k]').forEach(function(sec){
+var items=[];sec.querySelectorAll('details.doc, article.pcard').forEach(function(el){var t;
+if(el.tagName==='DETAILS'){var s=el.querySelector('summary').cloneNode(true);s.querySelectorAll('time,.badge,.kicker,.sub2').forEach(function(x){x.remove()});t=s.textContent}
+else{var h=el.querySelector('.ptitle');t=h?h.textContent:''}
+t=t.replace(/\s+/g,' ').trim();if(!t)return;el.id=el.id||('j'+(++n));items.push([el,t])});
+if(!items.length)return;var box=document.createElement('div');box.className='jump';
+var lab=document.createElement('b');lab.textContent='바로가기';box.appendChild(lab);var ul=document.createElement('ul');
+items.forEach(function(p){var li=document.createElement('li'),a=document.createElement('a');a.href='#'+p[0].id;a.textContent=p[1];
+a.addEventListener('click',function(e){e.preventDefault();if(p[0].tagName==='DETAILS')p[0].open=true;p[0].scrollIntoView({behavior:'smooth',block:'start'})});li.appendChild(a);ul.appendChild(li)});
+box.appendChild(ul);var h2=sec.querySelector('h2');h2.parentNode.insertBefore(box,h2.nextSibling)})})();
+</script>
 </body>
 </html>
