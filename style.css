@@ -38,3 +38,5 @@ header.top .ttl{flex:1;min-width:0}
 .askbtn.kk{background:#fee500;color:#191600;border:1px solid #d9c400}
 .q{color:var(--sub);margin:8px 0}.a{border-top:1px dashed var(--line);padding-top:8px}
 nav button{white-space:nowrap;font-size:15px;padding-left:0;padding-right:0}
+.newsnote{color:var(--sub);font-size:14px;margin:0 0 8px}
+.src{border-top:1px dashed var(--line);padding-top:8px;font-size:14px;color:var(--sub)}

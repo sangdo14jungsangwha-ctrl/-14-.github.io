@@ -7,6 +7,8 @@ collections:
     output: false
   articles:
     output: false
+  news:
+    output: false
   qna:
     output: false
 exclude:
