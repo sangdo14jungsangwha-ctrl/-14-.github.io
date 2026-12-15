@@ -66,7 +66,8 @@
 </details>
 {% else %}<p class="empty">아직 올라온 보도가 없습니다.</p>{% endfor %}
 </section>
-<section data-k="truth"><h2>진실추적</h2>
+<section data-k="truth"><h2 class="big">「정상화추진위원회가 밝혀낸 진실」</h2>
+<p class="subhead">상도14구역 재개발의 투명성, 책임성, 소유주의 알 권리</p>
 <p class="newsnote">확인된 사실과 확인이 필요한 사항을 구분해 근거와 함께 정리합니다. 근거가 없는 내용은 단정하지 않고 "확인 요청"으로 표시하며, 특정인을 비난하려는 것이 아니라 투명한 사업 진행을 위한 확인입니다.</p>
 {% assign truth = site.truth | sort: "date" | reverse %}
 {% for p in truth %}<details class="doc"{% if forloop.first %} open{% endif %}><summary><span class="badge">{{ p.status | default: "확인 요청" | escape }}</span> {{ p.title | escape }}<time>{{ p.date | date: "%Y.%m.%d" }}</time></summary>
