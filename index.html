@@ -24,7 +24,7 @@
 <header class="top"><div class="ttl"><button type="button" class="homebtn" data-f="all" aria-label="홈 (전체 보기)">⌂ 홈</button><h1 data-f="all" style="cursor:pointer">{{ site.data.site.title | escape }}</h1><p>{{ site.data.site.subtitle | escape }}</p></div>
 <a class="hq" href="{{ site.data.site.kakao }}" target="_blank" rel="noopener" aria-label="카카오톡 소통방 입장"><img src="{{ '/images/kakao-qr.png' | relative_url }}" alt="카카오톡 소통방 QR코드"><span>상도14구역<br>정추위 소통방</span></a></header>
 <nav aria-label="보기">
-<button data-f="notice" aria-pressed="false">공지</button><button data-f="post" aria-pressed="false">글</button><button data-f="news" aria-pressed="false">소식</button><button data-f="truth" aria-pressed="false">진실추적</button><button data-f="press" aria-pressed="false">언론보도</button><button data-f="qna" aria-pressed="false">문의·답변</button><button data-f="tip" aria-pressed="false">익명제보</button>
+<button data-f="notice" aria-pressed="false">공지</button><button data-f="post" aria-pressed="false">글</button><button data-f="news" aria-pressed="false">소식</button><button data-f="truth" aria-pressed="false">진실추적</button><button data-f="press" aria-pressed="false">언론보도</button><button data-f="qna" aria-pressed="false">문의/익명제보</button>
 </nav>
 <section data-k="notice"><h2>중요 공지</h2>
 {% assign notices = site.notices | reverse %}
@@ -84,7 +84,8 @@
 {% else %}<p class="empty">아직 올라온 항목이 없습니다.</p>{% endfor %}
 </div>
 </section>
-<section data-k="qna"><h2>문의·답변</h2>
+<section data-k="qna"><h2>문의/익명제보</h2>
+<div class="sub"><h3 class="subh">문의·답변</h3>
 <div class="ask"><p><b>궁금한 점이나 확인이 필요한 내용을 보내 주세요.</b> 접수된 질문은 정상화추진위원회에서 확인한 뒤, 개인정보를 뺀 내용으로 아래에 답변을 올립니다.</p>
 {% if site.data.site.form_url and site.data.site.form_url != "" %}<a class="askbtn" href="{{ site.data.site.form_url }}" target="_blank" rel="noopener">문의하기 (온라인 접수)</a>
 <p class="note">접수 시 이름·연락처 등을 입력하시면 문의 확인과 답변 안내에만 사용하고, 답변이 끝나면 지체 없이 파기합니다. 입력하지 않으셔도 문의하실 수 있습니다. 답변 글에는 이름과 연락처를 싣지 않습니다.</p>{% endif %}
@@ -95,14 +96,15 @@
 <div class="a"><b>A. 답변</b>{{ p.content | markdownify | replace: 'src="/images/', img }}</div>
 </details>
 {% else %}<p class="empty">아직 올라온 답변이 없습니다.</p>{% endfor %}
-</section>
-<section data-k="tip"><h2>익명제보</h2>
+</div>
+<div class="sub"><h3 class="subh">익명제보</h3>
 <div class="ask"><p><b>{{ site.data.site.tip_intro | default: "확인이 필요한 내용을 알려 주세요." | escape }}</b></p>
 {% if site.data.site.tip_form_url and site.data.site.tip_form_url != "" %}<a class="askbtn" href="{{ site.data.site.tip_form_url }}" target="_blank" rel="noopener">익명으로 제보하기 (온라인 접수)</a>{% else %}<p class="note">익명제보 접수 양식을 준비하고 있습니다. 준비가 끝나면 이 자리에 접수 버튼이 나타납니다.</p>{% endif %}</div>
 {% assign tipnotes = site.data.site.tip_notice | split: "
 " %}
-<h3 class="subh">제보 전에 읽어 주세요</h3>
+<h4 class="subh2">제보 전에 읽어 주세요</h4>
 <ul class="tiplist">{% for l in tipnotes %}{% assign t = l | strip %}{% if t != "" %}<li>{{ t | escape }}</li>{% endif %}{% endfor %}</ul>
+</div>
 </section>
 {% if site.data.site.contact and site.data.site.contact != "" %}<footer>문의: {{ site.data.site.contact | escape }}</footer>{% endif %}
 </div>
