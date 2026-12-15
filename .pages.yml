@@ -60,13 +60,6 @@ content:
         fields:
           - {name: title, label: 제목, type: string, required: true}
           - {name: url, label: 유튜브 주소, type: string, required: true}
-  - name: items
-        label: 사진 목록
-        type: object
-        list: true
-        fields:
-          - {name: image, label: 사진, type: image, required: true}
-          - {name: caption, label: 설명, type: string}
   - name: site
     label: 홈페이지 설정
     type: file
