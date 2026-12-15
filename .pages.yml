@@ -11,6 +11,8 @@ content:
     fields:
       - {name: title, label: 제목, type: string, required: true}
       - {name: date, label: 날짜, type: date, required: true}
+      - {name: kicker, label: 제목 위 작은 글씨 (선택), type: string}
+      - {name: subtitle, label: 제목 아래 한 줄 소개 (선택), type: string}
       - {name: kakao, label: 카카오톡 입장 버튼 붙이기, type: boolean}
       - {name: body, label: 내용, type: rich-text}
   - name: articles

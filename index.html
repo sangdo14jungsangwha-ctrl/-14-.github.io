@@ -18,9 +18,10 @@
 </nav>
 <section data-k="notice"><h2>중요 공지</h2>
 {% assign notices = site.notices | reverse %}
-{% for p in notices %}<details class="pin doc"{% if forloop.first %} open{% endif %}><summary>{{ p.title | escape }}<time>{{ p.date | date: "%Y.%m.%d" }}</time></summary>
+{% for p in notices %}<details class="pin doc"{% if forloop.first %} open{% endif %}><summary>{% if p.kicker %}<span class="kicker">{{ p.kicker | escape }}</span>{% endif %}<span class="ttl2">{{ p.title | escape }}</span>{% if p.subtitle %}<span class="sub2">{{ p.subtitle | escape }}</span>{% endif %}<time>{{ p.date | date: "%Y.%m.%d" }}</time></summary>
 {{ p.content | markdownify | replace: 'src="/images/', img }}
-{% if p.kakao %}<img class="qr" alt="카카오톡 소통방 QR코드" src="{{ '/images/kakao-qr.png' | relative_url }}">
+{% if p.kakao %}<div class="qrblock"><a href="{{ site.data.site.kakao }}" target="_blank" rel="noopener"><img class="qrbig" alt="카카오톡 소통방 QR코드" src="{{ '/images/kakao-qr.png' | relative_url }}"></a>
+<p>상도 14구역 정상화 추진위원회의 더 많은 소식을 위해, QR코드를 스캔하거나 아래 버튼을 눌러 카카오톡 소통방에 입장해주세요.</p></div>
 <a class="kakao" href="{{ site.data.site.kakao }}" target="_blank" rel="noopener">카카오톡 소통방 입장</a>{% endif %}
 </details>
 {% endfor %}
