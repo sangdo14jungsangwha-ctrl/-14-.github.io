@@ -167,5 +167,6 @@ document.addEventListener(ev,function(e){if(ev==='contextmenu'&&ok(e.target))ret
 })();
 </script>
 {% endif %}
+<script>document.querySelectorAll('.doc img:not(.qrbig)').forEach(function(i){i.style.cursor='zoom-in';i.addEventListener('click',function(){window.open(i.src,'_blank')})});</script>
 </body>
 </html>
