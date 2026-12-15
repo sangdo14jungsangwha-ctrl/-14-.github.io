@@ -127,3 +127,11 @@ body{font-size:19px;line-height:2;letter-spacing:-.01em}
 details{padding:18px 2px}
 h2{margin:40px 0 16px;font-size:22px}
 .ttl2{font-size:30px}.sub2{font-size:17px}
+/* 표 안 글자 크기 조정 (휴대폰에서 숫자가 줄바꿈되지 않게) */
+.doc table,.pin table{font-size:13px;line-height:1.5}
+.doc th,.doc td,.pin th,.pin td{padding:9px 4px;letter-spacing:-.03em}
+.pin th{font-size:13px;font-weight:700;line-height:1.4}
+.pin td:nth-child(2),.pin td:nth-child(3){white-space:nowrap;font-size:13.5px}
+.pin td:first-child{font-size:13px;min-width:0;width:27%;padding-left:6px;padding-right:6px}
+.pin td:last-child{font-size:12.5px;text-align:left;padding-left:8px;padding-right:6px;line-height:1.45}
+.pin th:last-child{padding-left:4px}
