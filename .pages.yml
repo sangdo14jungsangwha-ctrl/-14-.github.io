@@ -16,7 +16,7 @@ content:
       - {name: kakao, label: 카카오톡 입장 버튼 붙이기, type: boolean}
       - {name: body, label: 내용, type: rich-text}
   - name: articles
-    label: 글
+    label: 사업 추진현황
     type: collection
     path: _articles
     filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
@@ -27,7 +27,7 @@ content:
       - {name: video, label: 동영상 링크 (유튜브 주소, 없으면 비워 두세요), type: string}
       - {name: body, label: 내용, type: rich-text}
   - name: news
-    label: 소식
+    label: 위원회 소식
     type: collection
     path: _news
     filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
