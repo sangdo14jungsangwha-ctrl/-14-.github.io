@@ -71,6 +71,17 @@ content:
       - {name: summary, label: 요약 2~3줄 (사실·의견·주장을 구분해 적기), type: text, required: true}
       - {name: image, label: 기사 대표 사진 주소 (선택, 사진 파일을 올리지 않고 기사 쪽 주소만 연결), type: string}
       - {name: image_credit, label: 사진 출처 문구 (예 사진 이투데이 기사), type: string}
+  - name: info
+    label: 관련 정보
+    type: collection
+    path: _info
+    filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
+    format: yaml-frontmatter
+    fields:
+      - {name: title, label: 제목, type: string, required: true}
+      - {name: date, label: 날짜, type: date, required: true}
+      - {name: video, label: 동영상 링크 (유튜브 주소, 없으면 비워 두세요), type: string}
+      - {name: body, label: 내용, type: rich-text}
   - name: qna
     label: 문의/익명제보
     type: collection

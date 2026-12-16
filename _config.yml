@@ -15,5 +15,7 @@ collections:
     output: false
   qna:
     output: false
+  info:
+    output: false
 exclude:
   - README.md

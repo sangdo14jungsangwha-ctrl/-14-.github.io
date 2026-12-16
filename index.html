@@ -24,7 +24,7 @@
 <header class="top"><div class="ttl"><button type="button" class="homebtn" data-f="all" aria-label="홈 (전체 보기)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>홈</span></button><h1 data-f="all" style="cursor:pointer">{{ site.data.site.title | escape }}</h1><p>{{ site.data.site.subtitle | escape }}</p></div>
 <a class="hq" href="{{ site.data.site.kakao }}" target="_blank" rel="noopener" aria-label="카카오톡 소통방 입장"><img src="{{ '/images/kakao-qr.png' | relative_url }}" alt="카카오톡 소통방 QR코드"><span>상도14구역<br>정추위 소통방</span></a></header>
 <nav aria-label="보기">
-<button data-f="news" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span>위원회 소식</span></button><button data-f="post" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>사업 추진현황</span></button><button data-f="truth" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="m8.5 11 2 2 3.5-4"/></svg><span>진실추적</span></button><button data-f="press" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="1.6"/><path d="M8.4 6.4a5 5 0 0 0 0 7.2"/><path d="M15.6 6.4a5 5 0 0 1 0 7.2"/><path d="M5.6 3.6a9 9 0 0 0 0 12.8"/><path d="M18.4 3.6a9 9 0 0 1 0 12.8"/><path d="M12 12v9"/><path d="M9 21h6"/></svg><span>언론보도</span></button><button data-f="qna" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg><span>문의/익명제보</span></button>
+<button data-f="news" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span>위원회 소식</span></button><button data-f="post" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>사업 추진현황</span></button><button data-f="truth" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="m8.5 11 2 2 3.5-4"/></svg><span>진실추적</span></button><button data-f="press" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="1.6"/><path d="M8.4 6.4a5 5 0 0 0 0 7.2"/><path d="M15.6 6.4a5 5 0 0 1 0 7.2"/><path d="M5.6 3.6a9 9 0 0 0 0 12.8"/><path d="M18.4 3.6a9 9 0 0 1 0 12.8"/><path d="M12 12v9"/><path d="M9 21h6"/></svg><span>언론보도</span></button><button data-f="info" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg><span>관련 정보</span></button><button data-f="qna" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg><span>문의/익명제보</span></button>
 </nav>
 <section data-k="news"><h2>위원회 소식</h2>
 {% assign notices = site.notices | reverse %}
@@ -82,6 +82,14 @@
 <a class="pbtn" href="{{ p.link }}" target="_blank" rel="noopener">기사 원문 보기 ▶</a>
 </article>
 {% else %}<p class="empty">아직 올라온 보도가 없습니다.</p>{% endfor %}
+</section>
+<section data-k="info"><h2>관련 정보</h2>
+{% assign infos = site.info | reverse %}
+{% for p in infos %}<details class="doc"><summary>{{ p.title | escape }}<time>{{ p.date | date: "%Y.%m.%d" }}</time></summary>
+{% if p.video and p.video != "" %}{% assign vid = p.video | split: "youtu.be/" | last | split: "v=" | last | split: "shorts/" | last | split: "&" | first | split: "?" | first %}<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ vid | escape }}" title="{{ p.title | escape }}" allowfullscreen></iframe></div>{% endif %}
+{{ p.content | markdownify | replace: 'src="/images/', img }}
+</details>
+{% else %}<p class="empty">준비 중입니다.</p>{% endfor %}
 </section>
 <section data-k="qna"><h2>문의/익명제보</h2>
 <div class="ask"><p><b>궁금한 점이나 확인이 필요한 내용을 보내 주세요.</b> 접수된 내용은 정상화추진위원회에서 확인한 뒤, 개인정보를 뺀 내용으로 아래에 답변을 올립니다.</p>
