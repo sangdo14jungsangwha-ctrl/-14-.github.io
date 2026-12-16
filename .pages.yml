@@ -3,7 +3,7 @@ media:
   output: /images
 content:
   - name: notices
-    label: 공지
+    label: 위원회 소식 (공지·글)
     type: collection
     path: _notices
     filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
@@ -15,6 +15,18 @@ content:
       - {name: subtitle, label: 제목 아래 한 줄 소개 (선택), type: string}
       - {name: kakao, label: 카카오톡 입장 버튼 붙이기, type: boolean}
       - {name: body, label: 내용, type: rich-text}
+  - name: news
+    label: 위원회 소식 (외부 기사 카드)
+    type: collection
+    path: _news
+    filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
+    format: yaml-frontmatter
+    fields:
+      - {name: title, label: 제목, type: string, required: true}
+      - {name: date, label: 기사 날짜, type: date, required: true}
+      - {name: source, label: 출처 (예 한국경제), type: string, required: true}
+      - {name: link, label: 원문 주소, type: string, required: true}
+      - {name: body, label: 요약 (확인 안 된 내용은 그렇다고 적기), type: rich-text}
   - name: articles
     label: 사업 추진현황
     type: collection
@@ -26,18 +38,6 @@ content:
       - {name: date, label: 날짜, type: date, required: true}
       - {name: video, label: 동영상 링크 (유튜브 주소, 없으면 비워 두세요), type: string}
       - {name: body, label: 내용, type: rich-text}
-  - name: news
-    label: 위원회 소식
-    type: collection
-    path: _news
-    filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
-    format: yaml-frontmatter
-    fields:
-      - {name: title, label: 제목, type: string, required: true}
-      - {name: date, label: 기사 날짜, type: date, required: true}
-      - {name: source, label: 출처 (예 한국경제), type: string, required: true}
-      - {name: link, label: 원문 주소, type: string, required: true}
-      - {name: body, label: 요약 (확인 안 된 내용은 그렇다고 적기), type: rich-text}
   - name: truth
     label: 진실추적
     type: collection
