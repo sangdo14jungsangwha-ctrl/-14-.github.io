@@ -7,8 +7,6 @@ collections:
     output: false
   articles:
     output: false
-  news:
-    output: false
   press:
     output: false
   truth:

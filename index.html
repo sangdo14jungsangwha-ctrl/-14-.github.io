@@ -35,14 +35,6 @@
 <a class="kakao" href="{{ site.data.site.kakao }}" target="_blank" rel="noopener">카카오톡 소통방 입장</a>{% endif %}
 </details>
 {% endfor %}
-<h3 class="subh">관련 보도·정책 소식</h3>
-<p class="newsnote">서울시 정책과 상도14구역 관련 보도를 정리했습니다. 출처와 날짜를 함께 적었고, 확인되지 않은 내용은 그렇다고 밝혔습니다.</p>
-{% assign news = site.news | sort: "date" | reverse %}
-{% for p in news %}<details class="doc"><summary>{{ p.title | escape }}<time>{{ p.date | date: "%Y.%m.%d" }} · {{ p.source | escape }}</time></summary>
-{{ p.content | markdownify | replace: 'src="/images/', img }}
-<p class="src">출처: {{ p.source | escape }} ({{ p.date | date: "%Y.%m.%d" }}) · <a href="{{ p.link }}" target="_blank" rel="noopener">원문 보기</a></p>
-</details>
-{% else %}<p class="empty">아직 올라온 소식이 없습니다.</p>{% endfor %}
 </section>
 <section data-k="post"><h2>사업 추진현황</h2>
 {% assign articles = site.articles | where_exp: "x", "x.tab != 'truth'" | reverse %}
@@ -84,10 +76,12 @@
 {% else %}<p class="empty">아직 올라온 보도가 없습니다.</p>{% endfor %}
 </section>
 <section data-k="info"><h2>관련 정보</h2>
+<p class="newsnote">서울시 정책 등 사업과 관련된 자료를 정리했습니다. 출처와 날짜를 함께 적었고, 확인되지 않은 내용은 그렇다고 밝혔습니다.</p>
 {% assign infos = site.info | reverse %}
-{% for p in infos %}<details class="doc"><summary>{{ p.title | escape }}<time>{{ p.date | date: "%Y.%m.%d" }}</time></summary>
+{% for p in infos %}<details class="doc"><summary>{{ p.title | escape }}<time>{{ p.date | date: "%Y.%m.%d" }}{% if p.source and p.source != "" %} · {{ p.source | escape }}{% endif %}</time></summary>
 {% if p.video and p.video != "" %}{% assign vid = p.video | split: "youtu.be/" | last | split: "v=" | last | split: "shorts/" | last | split: "&" | first | split: "?" | first %}<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ vid | escape }}" title="{{ p.title | escape }}" allowfullscreen></iframe></div>{% endif %}
 {{ p.content | markdownify | replace: 'src="/images/', img }}
+{% if p.link and p.link != "" %}<p class="src">출처: {{ p.source | default: "자료" | escape }} · <a href="{{ p.link }}" target="_blank" rel="noopener">원문 보기</a></p>{% endif %}
 </details>
 {% else %}<p class="empty">준비 중입니다.</p>{% endfor %}
 </section>
