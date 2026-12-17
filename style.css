@@ -284,3 +284,10 @@ body.protect .qrbtn img,body.protect .qrbig2{pointer-events:auto}
 .qrbtn span{font-size:14px}
 header.top.qtop .hrow{align-items:flex-start}
 @media(max-width:480px){.qrbtn img{width:88px;height:88px}.qrbtn{padding:5px 10px 5px 5px;gap:8px}.qrbtn b{font-size:15px}.qrbtn span{font-size:13px}}
+/* QR 안에 희미한 문구 (QR 아래 흰 여백 안, 스캔 영향 없게) */
+.qrbtn{padding:5px}
+.qrbtn .qri{position:relative;display:block;background:#fff;border:1px solid #e3e8ef;border-radius:4px;padding:0 0 5px}
+.qrbtn .qri img{border:0;padding:0;border-radius:4px}
+.qrbtn .qrov{position:absolute;left:0;right:0;bottom:1px;display:block;text-align:center;white-space:nowrap;font-size:10px;font-weight:700;line-height:1.2;letter-spacing:-.5px;color:rgba(30,58,95,.55);pointer-events:none}
+.qrbtn .qrov b{display:inline;font-size:inherit;font-weight:900;color:#d0103a}
+@media(max-width:480px){.qrbtn{padding:4px}.qrbtn .qrov{font-size:9px}}
