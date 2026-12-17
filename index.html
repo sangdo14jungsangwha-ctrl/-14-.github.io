@@ -109,8 +109,11 @@
 </section>
 {% if site.data.donate.enabled %}{% assign dn = site.data.donate %}
 <section data-k="donate"><h2>후원금 계좌</h2>
-{% if dn.purpose and dn.purpose != "" %}<p class="dpurpose"><span>후원 목적</span><b>{{ dn.purpose | escape }}</b></p>{% endif %}
+{% if dn.notice_title and dn.notice_title != "" %}<p class="dtitle">{{ dn.notice_title | escape }}</p>{% endif %}
+{% if dn.headline and dn.headline != "" %}<p class="dhead">{{ dn.headline | escape }}</p>{% endif %}
 {% if dn.intro and dn.intro != "" %}<p>{{ dn.intro | escape }}</p>{% endif %}
+{% if dn.purpose and dn.purpose != "" %}<p class="dpurpose"><span>후원 목적</span><b>{{ dn.purpose | escape }}</b></p>{% endif %}
+<h3 class="subh2">🔵 후원 계좌 안내</h3>
 {% if dn.account and dn.account != "" %}<div class="mailbox dbox">
 {% if dn.bank and dn.bank != "" %}<span class="mlab">{{ dn.bank | escape }}</span>{% endif %}
 <span class="mailaddr copyok">{{ dn.account | escape }}</span>
@@ -118,10 +121,16 @@
 {% if dn.holder_note and dn.holder_note != "" %}<span class="dnote">{{ dn.holder_note | escape }}</span>{% endif %}
 <button type="button" class="mailcopy" data-copy="{{ dn.account | escape }}{% if dn.bank and dn.bank != '' %} {{ dn.bank | escape }}{% endif %}">계좌번호 복사</button></div>
 {% else %}<div class="mailbox dbox dwait"><span class="mlab">후원 계좌</span><span class="dready">계좌 정보 준비 중</span><span class="dnote">계좌가 정해지면 이곳에 바로 올리겠습니다.</span></div>{% endif %}
+{% if dn.deposit_name and dn.deposit_name != "" %}<p class="ddep"><b>입금표기</b> {{ dn.deposit_name | escape }}</p>{% endif %}
+{% if dn.amount_note and dn.amount_note != "" %}<p class="note">{{ dn.amount_note | escape }}</p>{% endif %}
 {% if dn.show_voluntary %}{% assign vl = dn.voluntary_text | split: "
 " %}<ul class="tiplist dvol">{% for l in vl %}{% assign t = l | strip %}{% if t != "" %}<li>{{ t | escape }}</li>{% endif %}{% endfor %}</ul>{% endif %}
+{% if dn.uses and dn.uses != "" %}<h3 class="subh2">📌 주요 사용처</h3>{% assign ul = dn.uses | split: "
+" %}<ul class="tiplist">{% for l in ul %}{% assign t = l | strip %}{% if t != "" %}<li>{{ t | escape }}</li>{% endif %}{% endfor %}</ul>{% endif %}
+{% if dn.report_text and dn.report_text != "" %}<h3 class="subh2">🟢 투명성 원칙</h3><p class="mailreply">{{ dn.report_text | escape }}</p>{% endif %}
+{% if dn.closing and dn.closing != "" %}<p class="dclose">{{ dn.closing | escape }}</p>{% endif %}
+{% if dn.signature and dn.signature != "" %}<p class="dsign">{{ dn.signature | escape }}</p>{% endif %}
 {% if dn.show_report %}<h3 class="subh2">후원금 사용 내역</h3>
-{% if dn.report_text and dn.report_text != "" %}<p class="mailreply">{{ dn.report_text | escape }}</p>{% endif %}
 {% if dn.reports and dn.reports.size > 0 %}<table class="dtable"><thead><tr><th>기간</th><th>들어온 돈</th><th>쓴 돈</th><th>남은 돈</th></tr></thead><tbody>
 {% for r in dn.reports %}<tr><td>{{ r.month | escape }}</td><td>{{ r.income | escape }}</td><td>{{ r.expense | escape }}</td><td>{{ r.balance | escape }}</td></tr>
 {% if r.detail and r.detail != "" or r.proof %}<tr class="ddet"><td colspan="4">{% if r.detail and r.detail != "" %}{{ r.detail | escape | newline_to_br }}{% endif %}{% if r.proof %}<br><a href="{{ r.proof | relative_url }}" target="_blank" rel="noopener">증빙 보기</a>{% endif %}</td></tr>{% endif %}{% endfor %}

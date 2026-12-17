@@ -228,3 +228,9 @@ header.top.hbg::before{content:"";position:absolute;inset:0;z-index:-1;backgroun
 .dtable th{background:#1e3a5f;color:#fff;font-weight:600}
 .dtable .ddet td{text-align:left;font-size:13.5px;color:#334;background:#fafbfd}
 .dvol{margin-top:14px}
+.dtitle{font-size:18px;font-weight:800;color:#1e3a5f;margin:12px 0 6px}
+.dhead{font-size:17px;font-weight:800;color:#8b2635;line-height:1.6;margin:6px 0 10px}
+.ddep{margin:8px 0 2px;font-size:15.5px}
+.ddep b{color:#1e3a5f;margin-right:6px}
+.dclose{font-weight:800;color:#8b2635;font-size:16.5px;line-height:1.6;margin:18px 0 6px}
+.dsign{text-align:right;font-weight:700;color:#1e3a5f;margin:6px 0 18px}
