@@ -7,9 +7,7 @@
 <label class="jgl">휴대폰 뒷자리 4자리<input name="tail" type="tel" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="예) 1234" required></label>
 <div class="jgpv"><b>개인정보 수집·이용 안내</b>
 <ul><li><span>수집 목적</span>{{ jg.join_purpose | default: "소통방 참여자(토지등소유자) 확인" | escape }}</li>
-<li><span>수집 항목</span>이름, 휴대폰 번호 뒷자리 4자리</li>
-<li><span>보유 기간</span>{{ jg.join_keep | default: "수집일로부터 1년 (목적 달성 시 즉시 파기)" | escape }}</li>
-<li><span>문의</span>{{ jg.contact_email | default: jg.contact | escape }}</li></ul>
+<li><span>수집 항목</span>이름, 휴대폰 번호 뒷자리 4자리</li></ul>
 <p>동의하지 않으실 수 있으며, 이 경우 홈페이지를 통한 소통방 입장이 제한됩니다.</p></div>
 <label class="jgc"><input type="checkbox" name="agree"> 위 내용에 동의합니다 (필수)</label>
 <p class="jgerr" role="alert"></p>
