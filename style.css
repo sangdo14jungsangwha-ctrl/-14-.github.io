@@ -234,3 +234,20 @@ header.top.hbg::before{content:"";position:absolute;inset:0;z-index:-1;backgroun
 .ddep b{color:#1e3a5f;margin-right:6px}
 .dclose{font-weight:800;color:#8b2635;font-size:16.5px;line-height:1.6;margin:18px 0 6px}
 .dsign{text-align:right;font-weight:700;color:#1e3a5f;margin:6px 0 18px}
+/* 후원금 탭 정리 */
+section[data-k=donate]{font-size:16px;line-height:1.75}
+section[data-k=donate] p{margin:0 0 12px}
+section[data-k=donate] .dtitle{font-size:17px;line-height:1.5;margin:14px 0 8px;letter-spacing:-.03em}
+section[data-k=donate] .dhead{font-size:16px;line-height:1.6;background:#fdf3f4;border-left:4px solid #8b2635;padding:9px 12px;margin:0 0 14px}
+section[data-k=donate] .subh2{font-size:16px;margin:26px 0 8px;padding-bottom:4px;border-bottom:1px solid #c9d4e2}
+section[data-k=donate] .dpurpose{margin:14px 0 0}
+section[data-k=donate] .dpurpose b{font-size:16.5px}
+section[data-k=donate] .dbox{margin:4px 0 10px}
+section[data-k=donate] .ddep{font-size:15px;margin:0 0 4px}
+section[data-k=donate] p.note{font-size:14px;color:#556;margin:0 0 12px}
+section[data-k=donate] .tiplist{font-size:15px;margin:0 0 8px}
+section[data-k=donate] .tiplist li{margin:0 0 .35em;line-height:1.65}
+section[data-k=donate] .dvol{font-size:14px;color:#445;background:#f6f7f9;padding:10px 12px 8px 28px;margin:4px 0 0}
+section[data-k=donate] .mailreply{font-size:15px;margin:0}
+section[data-k=donate] .dclose{font-size:16px;margin:26px 0 4px;text-align:center}
+section[data-k=donate] .dsign{text-align:center;font-size:15px;margin:0 0 10px}
