@@ -1,0 +1,7 @@
+{%- comment -%}CMS "글 순서 정하기"(_data/order.yml) 순서대로 정렬. 목록에 없는 새 글은 맨 위(최신순).{%- endcomment -%}
+{%- assign ord = include.order | default: empty -%}
+{%- assign o_listed = "" | split: "" -%}
+{%- for path in ord -%}{%- assign o_hit = include.posts | where: "relative_path", path | first -%}{%- if o_hit -%}{%- assign o_listed = o_listed | push: o_hit -%}{%- endif -%}{%- endfor -%}
+{%- assign o_rest = "" | split: "" -%}
+{%- for p in include.posts -%}{%- unless ord contains p.relative_path -%}{%- assign o_rest = o_rest | push: p -%}{%- endunless -%}{%- endfor -%}
+{%- assign ordered = o_rest | concat: o_listed -%}

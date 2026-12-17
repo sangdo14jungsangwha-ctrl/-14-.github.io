@@ -130,6 +130,16 @@ content:
       - {name: hidden, label: 홈페이지에서 숨기기, type: boolean, default: false, description: '켜면 홈페이지에서 안 보이고, 끄면 다시 보입니다. 글은 지워지지 않습니다.'}
       - {name: question, label: 질문 내용 (개인정보 빼고 정리), type: text}
       - {name: body, label: 답변, type: rich-text}
+  - name: order
+    label: 글 순서 정하기
+    type: file
+    path: _data/order.yml
+    fields:
+      - {name: notices, label: '위원회 소식 (위에 있는 글이 홈페이지에서 먼저 보입니다)', type: reference, list: true, options: {collection: notices, label: '{title}', search: title}}
+      - {name: articles, label: '사업 추진현황', type: reference, list: true, options: {collection: articles, label: '{title}', search: title}}
+      - {name: truth, label: '진실추적', type: reference, list: true, options: {collection: truth, label: '{title}', search: title}}
+      - {name: press, label: '언론보도', type: reference, list: true, options: {collection: press, label: '{title}', search: title}}
+      - {name: qna, label: '문의/익명제보 답변', type: reference, list: true, options: {collection: qna, label: '{title}', search: title}}
   - name: videos
     label: 동영상
     type: file
