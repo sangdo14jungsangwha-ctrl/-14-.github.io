@@ -54,7 +54,7 @@
 <p class="newsnote">확인된 사실과 확인이 필요한 사항을 구분해 근거와 함께 정리합니다. 근거가 없는 내용은 단정하지 않고 "확인 요청"으로 표시하며, 특정인을 비난하려는 것이 아니라 투명한 사업 진행을 위한 확인입니다.</p>
 <div class="sub"><h3 class="subh">확인 요청·알림</h3>
 {% assign truth = site.truth | where_exp: "p", "p.hidden != true" | reverse %}
-{% for p in truth %}<details class="doc"><summary>{% if p.important %}<span class="imp" title="먼저 읽어 주세요"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>필독</span> {% endif %}{{ p.title | escape }}<time>{{ p.date | date: "%Y.%m.%d" }}</time></summary>
+{% for p in truth %}<details class="doc"><summary>{% if p.important %}<span class="imp" title="먼저 읽어 주세요" aria-label="중요"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></span> {% endif %}{{ p.title | escape }}<time>{{ p.date | date: "%Y.%m.%d" }}</time></summary>
 {% if p.video and p.video != "" %}{% assign vid = p.video | split: "youtu.be/" | last | split: "v=" | last | split: "shorts/" | last | split: "&" | first | split: "?" | first %}<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ vid | escape }}" title="{{ p.title | escape }}" allowfullscreen></iframe></div>{% endif %}
 {% if p.claim and p.claim != "" %}<p class="q"><b>확인하려는 내용:</b> {{ p.claim | escape }}</p>{% endif %}
 {{ p.content | markdownify | replace: 'src="/images/', img }}
