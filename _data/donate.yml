@@ -1,0 +1,14 @@
+enabled: true
+purpose: 상도14구역 재개발 정상화 추진
+intro: 정상화추진위원회 활동(자료 확인, 안내문 인쇄·배포, 홈페이지 운영 등)에 쓰이는 후원금 계좌입니다.
+bank: ""
+account: ""
+holder: ""
+holder_note: ""
+show_voluntary: true
+voluntary_text: |
+  후원은 전적으로 자율입니다. 후원 여부나 금액은 토지등소유자의 권리·의결권과 아무 관련이 없습니다.
+  후원하지 않으셔도 모든 안내와 자료를 똑같이 받으실 수 있습니다.
+show_report: true
+report_text: 받은 후원금과 쓴 내역은 매월 이 탭에 공개합니다. 영수증 등 증빙은 개인정보를 가린 뒤 함께 올립니다.
+reports: []
