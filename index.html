@@ -52,7 +52,7 @@
 <p class="subhead">상도14구역 재개발의 투명성, 책임성, 소유주의 알 권리</p>
 <p class="newsnote">확인된 사실과 확인이 필요한 사항을 구분해 근거와 함께 정리합니다. 근거가 없는 내용은 단정하지 않고 "확인 요청"으로 표시하며, 특정인을 비난하려는 것이 아니라 투명한 사업 진행을 위한 확인입니다.</p>
 <div class="sub"><h3 class="subh">확인 요청·알림</h3>
-{% assign truth = site.truth | reverse %}
+{% assign truth = site.truth | where_exp: "p", "p.hidden != true" | reverse %}
 {% for p in truth %}<details class="doc"><summary>{% if p.status %}<span class="badge">{{ p.status | escape }}</span> {% endif %}{{ p.title | escape }}<time>{{ p.date | date: "%Y.%m.%d" }}</time></summary>
 {% if p.video and p.video != "" %}{% assign vid = p.video | split: "youtu.be/" | last | split: "v=" | last | split: "shorts/" | last | split: "&" | first | split: "?" | first %}<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ vid | escape }}" title="{{ p.title | escape }}" allowfullscreen></iframe></div>{% endif %}
 {% if p.claim and p.claim != "" %}<p class="q"><b>확인하려는 내용:</b> {{ p.claim | escape }}</p>{% endif %}
