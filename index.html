@@ -88,6 +88,7 @@
 <section data-k="qna"><h2>문의/익명제보</h2>
 <div class="ask"><p><b>궁금한 점이나 확인이 필요한 내용을 보내 주세요.</b> 접수된 내용은 정상화추진위원회에서 확인한 뒤, 개인정보를 뺀 내용으로 아래에 답변을 올립니다.</p>
 {% if site.data.site.contact_email and site.data.site.contact_email != "" %}<div class="mailbox"><span class="mlab">문의 이메일</span><a class="mailaddr copyok" href="mailto:{{ site.data.site.contact_email }}?subject=%5B%EB%AC%B8%EC%9D%98%5D">{{ site.data.site.contact_email | escape }}</a><button type="button" class="mailcopy" data-copy="{{ site.data.site.contact_email | escape }}">주소 복사</button></div>
+{% if site.data.site.mail_reply_note and site.data.site.mail_reply_note != "" %}<p class="mailreply">{{ site.data.site.mail_reply_note | escape }}</p>{% endif %}
 <p class="note">이메일 문의는 보내시는 분의 메일 주소가 정상화추진위원회에 보입니다.</p>{% endif %}
 {% if site.data.site.form_url and site.data.site.form_url != "" %}<a class="askbtn" href="{{ site.data.site.form_url }}" target="_blank" rel="noopener">문의하기 (온라인 접수)</a>
 <p class="note">접수 시 이름·연락처 등을 입력하시면 문의 확인과 답변 안내에만 사용하고, 답변이 끝나면 지체 없이 파기합니다. 입력하지 않으셔도 문의하실 수 있습니다. 답변 글에는 이름과 연락처를 싣지 않습니다.</p>{% endif %}
