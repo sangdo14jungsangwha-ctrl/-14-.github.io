@@ -301,3 +301,9 @@ header.top.qtop h1{font-size:29px}
 .totop:hover,.totop:focus-visible{opacity:1;background:#8b2635}
 .totop svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:480px){.totop{right:12px;width:40px;height:40px}}
+a.kbig{display:block;text-align:center;margin:1.6em 0 .4em;padding:16px 12px;background:#fee500;color:#191600;text-decoration:none;border-radius:12px;border:1px solid #e0c800;box-shadow:0 2px 6px rgba(0,0,0,.12);line-height:1.35;font-weight:800}
+a.kbig .kb1{display:block;font-size:19px}
+a.kbig .kb2{display:block;font-size:17px;margin-top:2px}
+a.kbig:active{transform:translateY(1px);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.jump a.kbig{margin:12px 0 2px;color:#191600}
+.jump a.kbig:before{content:none}
