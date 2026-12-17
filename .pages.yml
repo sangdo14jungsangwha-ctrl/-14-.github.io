@@ -24,7 +24,7 @@ content:
     fields:
       - {name: title, label: 제목, type: string, required: true}
       - {name: date, label: 날짜, type: date, required: true}
-      - {name: video, label: 동영상 링크 (유튜브 주소, 없으면 비워 두세요), type: string}
+      - {name: video, label: '동영상 링크 (유튜브 주소, 없으면 비워 두세요)', type: string}
       - {name: body, label: 내용, type: rich-text}
   - name: truth
     label: 진실추적
@@ -43,9 +43,9 @@ content:
       - {name: claim, label: 확인하려는 내용 (한두 줄), type: string}
       - {name: source, label: 근거 자료 이름 (예 등기부 열람), type: string}
       - {name: link, label: 근거 주소 (있으면), type: string}
-      - {name: video, label: 동영상 링크 (유튜브 주소, 없으면 비워 두세요), type: string}
+      - {name: video, label: '동영상 링크 (유튜브 주소, 없으면 비워 두세요)', type: string}
       - {name: body, label: 내용 (사실과 의문을 나누고 근거를 적기), type: rich-text}
-      - {name: important, label: '중요 강조 (체크하면 제목 앞에 ★필독 표시)', type: boolean}
+      - {name: important, label: '중요 강조 (체크하면 제목 앞에 노란 별 표시)', type: boolean}
       - {name: hidden, label: '숨기기 (체크하면 홈페이지에 안 보임, 글은 남아 있음)', type: boolean}
   - name: press
     label: 언론보도
@@ -59,7 +59,7 @@ content:
       - {name: source, label: 언론사 (예 이투데이), type: string, required: true}
       - {name: link, label: 기사 주소 (링크 버튼으로 연결됨), type: string, required: true}
       - {name: summary, label: 요약 2~3줄 (사실·의견·주장을 구분해 적기), type: text, required: true}
-      - {name: image, label: 기사 대표 사진 주소 (선택, 사진 파일을 올리지 않고 기사 쪽 주소만 연결), type: string}
+      - {name: image, label: '기사 대표 사진 주소 (선택, 사진 파일을 올리지 않고 기사 쪽 주소만 연결)', type: string}
       - {name: image_credit, label: 사진 출처 문구 (예 사진 이투데이 기사), type: string}
   - name: info
     label: 관련 정보
@@ -70,9 +70,9 @@ content:
     fields:
       - {name: title, label: 제목, type: string, required: true}
       - {name: date, label: 날짜, type: date, required: true}
-      - {name: source, label: 출처 (예 서울시 보도자료, 없으면 비워 두세요), type: string}
+      - {name: source, label: '출처 (예 서울시 보도자료, 없으면 비워 두세요)', type: string}
       - {name: link, label: 원문 주소 (있으면), type: string}
-      - {name: video, label: 동영상 링크 (유튜브 주소, 없으면 비워 두세요), type: string}
+      - {name: video, label: '동영상 링크 (유튜브 주소, 없으면 비워 두세요)', type: string}
       - {name: hidden, label: '숨기기 (체크하면 홈페이지에 안 보임, 글은 남아 있음. 화면에는 최신 5개까지만 보임)', type: boolean}
       - {name: body, label: 내용, type: rich-text}
   - name: donate
@@ -116,7 +116,7 @@ content:
     filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
     format: yaml-frontmatter
     fields:
-      - {name: title, label: 질문 제목 (한 줄 요약, 이름·연락처 쓰지 않기), type: string, required: true}
+      - {name: title, label: '질문 제목 (한 줄 요약, 이름·연락처 쓰지 않기)', type: string, required: true}
       - {name: date, label: 날짜, type: date, required: true}
       - {name: question, label: 질문 내용 (개인정보 빼고 정리), type: text}
       - {name: body, label: 답변, type: rich-text}
@@ -144,7 +144,7 @@ content:
       - {name: enabled, label: '[2번째 팝업] 유출 금지 안내 보이기', type: boolean}
       - {name: title, label: 팝업 제목, type: string}
       - {name: body, label: 팝업 내용, type: text}
-      - {name: protect, label: 복사 방지 켜기 (선택·우클릭·그림 저장·인쇄 막기, 억지력만 있음), type: boolean}
+      - {name: protect, label: '복사 방지 켜기 (선택·우클릭·그림 저장·인쇄 막기, 억지력만 있음)', type: boolean}
       - {name: watermark, label: '"무단 유출 금지" 흐린 글씨 넣기 (복사 방지가 켜져 있을 때)', type: boolean}
       - {name: version, label: 내용을 바꾼 뒤 모두에게 다시 보이려면 숫자를 올리세요 (예 1→2), type: string}
   - name: site
@@ -155,7 +155,7 @@ content:
       - {name: title, label: 홈페이지 이름, type: string, required: true}
       - {name: subtitle, label: 소개 문구, type: string}
       - {name: contact, label: 화면 맨 아래 문의 표시 (이메일 또는 전화), type: string}
-      - {name: contact_email, label: 문의 받을 이메일 주소 (이메일로 문의하기 버튼에 연결, 비우면 버튼 숨김), type: string}
+      - {name: contact_email, label: '문의 받을 이메일 주소 (이메일로 문의하기 버튼에 연결, 비우면 버튼 숨김)', type: string}
       - {name: mail_reply_note, label: 이메일 주소 바로 아래 답변 안내 문구 (비우면 숨김), type: text}
       - {name: banner, label: '맨 위 그림 보이기', type: boolean}
       - {name: banner_image, label: '맨 위 그림 파일 (가로로 긴 사진이 좋음)', type: image}
