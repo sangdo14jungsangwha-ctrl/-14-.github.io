@@ -199,7 +199,7 @@ document.addEventListener(ev,function(e){var n=e.target&&e.target.nodeType===3?e
 })();
 </script>
 {% endif %}
-<script>document.querySelectorAll('.doc img:not(.qrbig)').forEach(function(i){i.style.cursor='zoom-in';i.addEventListener('click',function(){window.open(i.src,'_blank')})});</script>
+<script>document.querySelectorAll('.doc img:not(.qrbig)').forEach(function(i){var a=i.closest('a');if(!a){a=document.createElement('a');a.href=i.currentSrc||i.src;i.parentNode.insertBefore(a,i);a.appendChild(i)}if(!a.closest('.pimg')){a.target='_blank';a.rel='noopener';a.classList.add('zoomimg')}i.style.cursor='zoom-in'});</script>
 <script>
 (function(){var n=0;document.querySelectorAll('section[data-k]').forEach(function(sec){
 var items=[];sec.querySelectorAll('details.doc, article.pcard').forEach(function(el){var t;
