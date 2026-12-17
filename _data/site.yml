@@ -13,3 +13,6 @@ tip_notice: |
   사진이나 파일을 첨부할 때 본인이나 타인을 알아볼 수 있는 정보가 들어 있지 않은지 먼저 확인해 주세요.
 contact_email: fastsangdo14@gmail.com
 mail_reply_note: "제보한 부분은 위원장 외 확인불가하니, 정상화추진위원회가 아닌 위원장이 개인 답변 드릴 예정입니다."
+banner: true
+banner_image: /images/banner.jpg
+banner_caption: ""

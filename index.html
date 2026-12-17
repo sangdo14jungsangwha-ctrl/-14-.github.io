@@ -21,6 +21,7 @@
 <body{% if site.data.popup.protect %} class="protect{% if site.data.popup.watermark %} wm{% endif %}"{% endif %}>
 {% capture img %}src="{{ '/images/' | relative_url }}{% endcapture %}
 <div class="wrap">
+{% if site.data.site.banner %}{% assign bimg = site.data.site.banner_image | default: '/images/banner.jpg' %}<figure class="banner"><img src="{{ bimg | relative_url }}" alt="아파트 단지 조감도 그림" width="581" height="376">{% if site.data.site.banner_caption != blank %}<figcaption>{{ site.data.site.banner_caption | escape }}</figcaption>{% endif %}</figure>{% endif %}
 <header class="top"><div class="ttl"><button type="button" class="homebtn" data-f="all" aria-label="홈 (전체 보기)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>홈</span></button><h1 data-f="all" style="cursor:pointer">{{ site.data.site.title | escape }}</h1><p>{{ site.data.site.subtitle | escape }}</p></div>
 <a class="hq" href="{{ site.data.site.kakao }}" target="_blank" rel="noopener" aria-label="카카오톡 소통방 입장"><img src="{{ '/images/kakao-qr.png' | relative_url }}" alt="카카오톡 소통방 QR코드"><span>상도14구역<br>정추위 소통방</span></a></header>
 <nav aria-label="보기">
