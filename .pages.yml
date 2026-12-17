@@ -75,6 +75,40 @@ content:
       - {name: video, label: 동영상 링크 (유튜브 주소, 없으면 비워 두세요), type: string}
       - {name: hidden, label: '숨기기 (체크하면 홈페이지에 안 보임, 글은 남아 있음. 화면에는 최신 5개까지만 보임)', type: boolean}
       - {name: body, label: 내용, type: rich-text}
+  - name: donate
+    label: 후원금 계좌
+    type: file
+    path: _data/donate.yml
+    fields:
+      - {name: enabled, label: '후원금 계좌 탭 보이기', type: boolean}
+      - {name: notice_title, label: 안내문 제목, type: string}
+      - {name: headline, label: '빨간 강조 문구 (비우면 숨김)', type: string}
+      - {name: intro, label: 첫 문단, type: text}
+      - {name: purpose, label: '후원 목적 (비우면 숨김)', type: string}
+      - {name: bank, label: '은행 이름 (예 농협은행)', type: string}
+      - {name: account, label: '계좌번호 (비우면 "계좌 정보 준비 중"으로 보임)', type: string}
+      - {name: holder, label: '예금주 (통장에 적힌 이름 그대로)', type: string}
+      - {name: holder_note, label: '예금주 설명 (예 위원회 명의 통장 / 위원장 개인 명의, 비우면 숨김)', type: string}
+      - {name: deposit_name, label: '입금표기 안내 (비우면 숨김)', type: string}
+      - {name: amount_note, label: '계좌 아래 작은 안내 (비우면 숨김)', type: string}
+      - {name: uses, label: 주요 사용처 (한 줄에 하나씩), type: text}
+      - {name: show_voluntary, label: '"후원은 자율, 의결권과 무관" 안내 보이기', type: boolean}
+      - {name: voluntary_text, label: 자율 후원 안내 문구 (한 줄에 하나씩), type: text}
+      - {name: report_text, label: '투명성 원칙 문구 (공개 주기·방법을 여기서 고치세요)', type: text}
+      - {name: closing, label: '마무리 강조 문구', type: string}
+      - {name: signature, label: '맨 아래 서명', type: string}
+      - {name: show_report, label: '사용 내역 공개 표 보이기', type: boolean}
+      - name: reports
+        label: 월별 입출금 내역
+        type: object
+        list: true
+        fields:
+          - {name: month, label: '기간 (예 2026년 12월)', type: string, required: true}
+          - {name: income, label: '들어온 돈 (예 1,200,000원)', type: string}
+          - {name: expense, label: '쓴 돈 (예 350,000원)', type: string}
+          - {name: balance, label: '남은 돈', type: string}
+          - {name: detail, label: '쓴 곳 (한 줄에 하나씩, 예 안내문 인쇄 200부 120,000원)', type: text}
+          - {name: proof, label: '증빙 사진 (개인정보 가린 것, 선택)', type: image}
   - name: qna
     label: 문의/익명제보
     type: collection
@@ -113,40 +147,6 @@ content:
       - {name: protect, label: 복사 방지 켜기 (선택·우클릭·그림 저장·인쇄 막기, 억지력만 있음), type: boolean}
       - {name: watermark, label: '"무단 유출 금지" 흐린 글씨 넣기 (복사 방지가 켜져 있을 때)', type: boolean}
       - {name: version, label: 내용을 바꾼 뒤 모두에게 다시 보이려면 숫자를 올리세요 (예 1→2), type: string}
-  - name: donate
-    label: 후원금 계좌
-    type: file
-    path: _data/donate.yml
-    fields:
-      - {name: enabled, label: '후원금 계좌 탭 보이기', type: boolean}
-      - {name: notice_title, label: 안내문 제목, type: string}
-      - {name: headline, label: '빨간 강조 문구 (비우면 숨김)', type: string}
-      - {name: intro, label: 첫 문단, type: text}
-      - {name: purpose, label: '후원 목적 (비우면 숨김)', type: string}
-      - {name: bank, label: '은행 이름 (예 농협은행)', type: string}
-      - {name: account, label: '계좌번호 (비우면 "계좌 정보 준비 중"으로 보임)', type: string}
-      - {name: holder, label: '예금주 (통장에 적힌 이름 그대로)', type: string}
-      - {name: holder_note, label: '예금주 설명 (예 위원회 명의 통장 / 위원장 개인 명의, 비우면 숨김)', type: string}
-      - {name: deposit_name, label: '입금표기 안내 (비우면 숨김)', type: string}
-      - {name: amount_note, label: '계좌 아래 작은 안내 (비우면 숨김)', type: string}
-      - {name: uses, label: 주요 사용처 (한 줄에 하나씩), type: text}
-      - {name: show_voluntary, label: '"후원은 자율, 의결권과 무관" 안내 보이기', type: boolean}
-      - {name: voluntary_text, label: 자율 후원 안내 문구 (한 줄에 하나씩), type: text}
-      - {name: report_text, label: '투명성 원칙 문구 (공개 주기·방법을 여기서 고치세요)', type: text}
-      - {name: closing, label: '마무리 강조 문구', type: string}
-      - {name: signature, label: '맨 아래 서명', type: string}
-      - {name: show_report, label: '사용 내역 공개 표 보이기', type: boolean}
-      - name: reports
-        label: 월별 입출금 내역
-        type: object
-        list: true
-        fields:
-          - {name: month, label: '기간 (예 2026년 12월)', type: string, required: true}
-          - {name: income, label: '들어온 돈 (예 1,200,000원)', type: string}
-          - {name: expense, label: '쓴 돈 (예 350,000원)', type: string}
-          - {name: balance, label: '남은 돈', type: string}
-          - {name: detail, label: '쓴 곳 (한 줄에 하나씩, 예 안내문 인쇄 200부 120,000원)', type: text}
-          - {name: proof, label: '증빙 사진 (개인정보 가린 것, 선택)', type: image}
   - name: site
     label: 홈페이지 설정
     type: file
