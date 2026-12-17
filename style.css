@@ -294,3 +294,10 @@ header.top.qtop .hrow{align-items:flex-start}
 /* 제목 조금 크게 (폰은 한 줄 유지) */
 header.top.qtop h1{font-size:29px}
 @media(max-width:480px){header.top.qtop h1{font-size:min(26px,6.6vw);white-space:nowrap}}
+
+/* 맨 위로 버튼 */
+.totop{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;width:42px;height:42px;border-radius:50%;border:0;background:#1e3a5f;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(30,58,95,.3);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s,background .15s}
+.totop.show{opacity:.82;visibility:visible;transform:none}
+.totop:hover,.totop:focus-visible{opacity:1;background:#8b2635}
+.totop svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:480px){.totop{right:12px;width:40px;height:40px}}

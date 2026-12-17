@@ -217,5 +217,7 @@ box.appendChild(ul)});var h2=sec.querySelector('h2');h2.parentNode.insertBefore(
 </script>
 <script>document.querySelectorAll('.mailcopy').forEach(function(b){b.addEventListener('click',function(){var t=b.dataset.copy,o=b.textContent;function done(){b.textContent='복사됨';setTimeout(function(){b.textContent=o},1500)}
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){prompt('길게 눌러 복사하세요',t)})}else{prompt('길게 눌러 복사하세요',t)}})});</script>
+<button type="button" class="totop" aria-label="맨 위로" title="맨 위로" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+<script>(function(){var t=document.querySelector('.totop');if(!t)return;t.hidden=false;function u(){t.classList.toggle('show',window.scrollY>600)}window.addEventListener('scroll',u,{passive:true});u();t.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})})})();</script>
 </body>
 </html>
