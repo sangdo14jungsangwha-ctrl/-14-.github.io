@@ -190,6 +190,11 @@ content:
       - {name: header_bg, label: '제목·QR 부분 뒤에 맨 위 그림을 흐리게 깔기', type: boolean}
       - {name: kakao, label: 카카오톡 소통방 주소, type: string}
       - {name: qr_top, label: '맨 위 오른쪽에 QR 버튼 보이기 (누르면 큰 QR·입장 버튼, 끄면 예전처럼 제목 옆 QR)', type: boolean}
+      - {name: join_gate, label: '소통방 입장 전 이름·휴대폰 뒷4자리 받기 (끄면 바로 입장)', type: boolean}
+      - {name: join_url, label: '입장 정보 받을 구글 앱스 스크립트 주소 (비우면 입력만 받고 전송 안 함)', type: string}
+      - {name: join_purpose, label: '개인정보 수집 목적 문구', type: string}
+      - {name: join_keep, label: '개인정보 보유 기간 문구', type: string}
+      - {name: join_fail_block, label: '전송 실패 시 입장 막기 (끄면 실패해도 입장)', type: boolean}
       - {name: form_url, label: 문의 접수 구글폼 주소 (없으면 비워 두기), type: string}
       - {name: tip_form_url, label: 익명제보 접수 구글폼 주소 (없으면 비워 두기), type: string}
       - {name: tip_intro, label: 익명제보 탭 맨 위 안내 문구, type: text}

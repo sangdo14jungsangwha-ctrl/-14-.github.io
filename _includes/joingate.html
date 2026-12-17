@@ -1,0 +1,40 @@
+{% assign jg = site.data.site %}{% if jg.join_gate and jg.kakao and jg.kakao != "" %}
+<div class="jgm" hidden role="dialog" aria-modal="true" aria-labelledby="jgt"><form class="jgbox" novalidate>
+<button type="button" class="jgx" aria-label="닫기">×</button>
+<b class="jgtt" id="jgt">소통방 입장 전 확인</b>
+<p class="jgsub">토지등소유자 확인을 위해 이름과 휴대폰 뒷자리 4자리를 적어 주세요.</p>
+<label class="jgl">이름<input name="name" type="text" autocomplete="name" maxlength="20" placeholder="예) 홍길동" required></label>
+<label class="jgl">휴대폰 뒷자리 4자리<input name="tail" type="tel" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="예) 1234" required></label>
+<div class="jgpv"><b>개인정보 수집·이용 안내</b>
+<ul><li><span>수집 목적</span>{{ jg.join_purpose | default: "소통방 참여자(토지등소유자) 확인" | escape }}</li>
+<li><span>수집 항목</span>이름, 휴대폰 번호 뒷자리 4자리</li>
+<li><span>보유 기간</span>{{ jg.join_keep | default: "수집일로부터 1년 (목적 달성 시 즉시 파기)" | escape }}</li>
+<li><span>문의</span>{{ jg.contact_email | default: jg.contact | escape }}</li></ul>
+<p>동의하지 않으실 수 있으며, 이 경우 홈페이지를 통한 소통방 입장이 제한됩니다.</p></div>
+<label class="jgc"><input type="checkbox" name="agree"> 위 내용에 동의합니다 (필수)</label>
+<p class="jgerr" role="alert"></p>
+<button type="submit" class="jggo">확인하고 소통방 입장하기</button>
+</form></div>
+<script>(function(){
+var K={{ jg.kakao | jsonify }},U={{ jg.join_url | default: "" | jsonify }},OPEN={% if jg.join_fail_block %}false{% else %}true{% endif %};
+var m=document.querySelector('.jgm');if(!m)return;var f=m.querySelector('form'),er=m.querySelector('.jgerr'),go=m.querySelector('.jggo'),last=null;
+function show(){var q=document.querySelector('.qrm');if(q)q.hidden=true;er.textContent='';go.disabled=false;go.textContent='확인하고 소통방 입장하기';m.hidden=false;setTimeout(function(){f.name.focus()},50)}
+function hide(){m.hidden=true;if(last&&last.focus)last.focus()}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.getAttribute('href')!==K)return;e.preventDefault();e.stopPropagation();last=a;show()},true);
+m.addEventListener('click',function(e){if(e.target===m||e.target.classList.contains('jgx'))hide()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)hide()});
+f.tail.addEventListener('input',function(){this.value=this.value.replace(/\D/g,'').slice(0,4)});
+function enter(){window.location.href=K}
+f.addEventListener('submit',function(e){e.preventDefault();var n=f.name.value.trim(),t=f.tail.value.trim();
+if(n.length<2){er.textContent='이름을 적어 주세요.';f.name.focus();return}
+if(!/^\d{4}$/.test(t)){er.textContent='휴대폰 뒷자리 숫자 4자리를 적어 주세요.';f.tail.focus();return}
+if(!f.agree.checked){er.textContent='개인정보 수집·이용에 동의해 주셔야 입장할 수 있습니다.';return}
+er.textContent='';go.disabled=true;go.textContent='확인 중…';
+if(!U){enter();return}
+var done=false,body=JSON.stringify({name:n,tail:t,page:location.href,time:new Date().toISOString()});
+function fail(){if(done)return;done=true;if(OPEN){enter()}else{go.disabled=false;go.textContent='다시 시도하기';er.textContent='전송이 되지 않았습니다. 잠시 후 다시 시도하거나 {{ jg.contact_email | default: jg.contact }} 로 문의해 주세요.'}}
+var tm=setTimeout(fail,8000);
+fetch(U,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body,redirect:'follow'}).then(function(r){return r.text()}).then(function(x){if(done)return;clearTimeout(tm);if(/ok/i.test(x)){done=true;enter()}else fail()},function(){clearTimeout(tm);fail()});
+});
+})();</script>
+{% endif %}
