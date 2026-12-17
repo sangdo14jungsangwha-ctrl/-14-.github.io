@@ -210,3 +210,8 @@ nav button[aria-pressed=true]{background:#eef1f6;border-radius:8px 8px 0 0}
 .banner img{display:block;width:100%;height:auto;aspect-ratio:16/7;object-fit:cover;object-position:50% 45%;border-radius:6px}
 .banner figcaption{position:absolute;right:8px;bottom:5px;color:rgba(255,255,255,.6);font-size:10.5px;line-height:1.3;letter-spacing:.02em;text-shadow:0 0 3px rgba(0,0,0,.35)}
 @media(max-width:480px){.banner{margin:10px -22px 4px}.banner img{border-radius:0;aspect-ratio:16/8}}
+
+.imp{display:inline-flex;align-items:center;gap:2px;font-size:12.5px;font-weight:800;color:#fff;background:#8b2635;border-radius:3px;padding:1px 6px 1px 4px;margin-right:4px;vertical-align:2px;line-height:1.5;white-space:nowrap}
+.imp svg{width:13px;height:13px;fill:#ffd45c;stroke:none}
+.jump li.impli a{font-weight:700;color:#5a1a23}
+.jump li.impli a:before{content:""}

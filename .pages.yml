@@ -45,6 +45,7 @@ content:
       - {name: link, label: 근거 주소 (있으면), type: string}
       - {name: video, label: 동영상 링크 (유튜브 주소, 없으면 비워 두세요), type: string}
       - {name: body, label: 내용 (사실과 의문을 나누고 근거를 적기), type: rich-text}
+      - {name: important, label: '중요 강조 (체크하면 제목 앞에 ★필독 표시)', type: boolean}
       - {name: hidden, label: '숨기기 (체크하면 홈페이지에 안 보임, 글은 남아 있음)', type: boolean}
   - name: press
     label: 언론보도
