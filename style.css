@@ -321,7 +321,7 @@ a.kbig:active{transform:translateY(1px);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 .jgpv b{display:block;color:#1e3a5f;font-size:13px;margin-bottom:4px}
 .jgpv ul{list-style:none;margin:0;padding:0}
 .jgpv li{margin:1px 0}
-.jgpv li span{display:inline-block;min-width:58px;font-weight:700;color:#333}
+.jgpv li span{display:inline-block;min-width:58px;margin-right:6px;font-weight:700;color:#333}
 .jgpv p{margin:5px 0 0;color:#666}
 .jgc{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:700;color:#8b2635;margin:0 0 6px;cursor:pointer}
 .jgc input{width:20px;height:20px;accent-color:#1e3a5f;margin:0}
