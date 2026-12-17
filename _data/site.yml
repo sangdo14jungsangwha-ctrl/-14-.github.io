@@ -17,3 +17,4 @@ banner: false
 banner_image: /images/banner.jpg
 banner_caption: 예상 조감도
 header_bg: true
+qr_top: true

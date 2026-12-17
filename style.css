@@ -253,3 +253,27 @@ section[data-k=donate] .dvol{font-size:14px;color:#445;background:#f6f7f9;paddin
 section[data-k=donate] .mailreply{font-size:15px;margin:0}
 section[data-k=donate] .dclose{font-size:16px;margin:26px 0 4px;text-align:center}
 section[data-k=donate] .dsign{text-align:center;font-size:15px;margin:0 0 10px}
+
+/* 헤더: 제목 가운데·소개 문구 강조·상단 QR 버튼 */
+header.top.qtop{display:block;text-align:center}
+header.top.qtop .hrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}
+header.top.qtop .homebtn{margin:0}
+header.top.qtop h1{font-size:26px;line-height:1.35}
+header .lead{display:inline-block;margin:10px auto 2px;padding:6px 14px;background:#fdf3f4;border:1px solid #e7c3c8;border-radius:6px;color:#8b2635;font-size:16px;font-weight:800;line-height:1.55;letter-spacing:-.2px;box-shadow:0 1px 3px rgba(139,38,53,.12)}
+header.top:not(.qtop) .lead{margin-left:0}
+.qrbtn{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border:1px solid #c9d4e2;border-radius:10px;background:#fff;color:#1e3a5f;font:inherit;font-size:13px;line-height:1.25;text-align:left;cursor:pointer;box-shadow:0 2px 6px rgba(30,58,95,.22),0 1px 2px rgba(0,0,0,.08);transition:box-shadow .15s,transform .15s}
+.qrbtn:hover{box-shadow:0 4px 12px rgba(30,58,95,.3);transform:translateY(-1px)}
+.qrbtn:active{transform:translateY(1px);box-shadow:0 1px 3px rgba(30,58,95,.25)}
+.qrbtn img{width:44px;height:44px;display:block;background:#fff;border:1px solid #e3e8ef;border-radius:4px;padding:1px;box-sizing:border-box}
+.qrbtn span{display:flex;flex-direction:column}
+.qrbtn b{font-size:14px;font-weight:800;color:#8b2635}
+.qrm{position:fixed;inset:0;z-index:1000;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.qrm[hidden]{display:none}
+.qrbox{position:relative;background:#fff;border-radius:12px;padding:22px 20px 20px;max-width:320px;width:100%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.qrbox .qrt{display:block;color:#1e3a5f;font-size:18px;margin:0 0 10px}
+.qrbig2{display:block;width:220px;max-width:100%;height:auto;margin:0 auto;border:1px solid #e3e8ef;padding:4px;box-sizing:border-box}
+.qrbox p{font-size:14.5px;color:#444;margin:10px 0 12px;line-height:1.6}
+.qrgo{display:block;padding:10px;border-radius:8px;background:#fee500;color:#191919;font-weight:800;text-decoration:none}
+.qrx{position:absolute;top:6px;right:8px;border:0;background:none;font-size:26px;line-height:1;color:#666;cursor:pointer;padding:4px 8px}
+body.protect .qrbtn img,body.protect .qrbig2{pointer-events:auto}
+@media(max-width:480px){header.top.qtop h1{font-size:23px}header .lead{font-size:15px;padding:6px 10px}}
