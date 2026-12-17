@@ -41,6 +41,13 @@ content:
       - {name: title, label: 제목, type: string, required: true}
       - {name: date, label: 날짜, type: date, required: true}
       - {name: hidden, label: 홈페이지에서 숨기기, type: boolean, default: false, description: '켜면 홈페이지에서 안 보이고, 끄면 다시 보입니다. 글은 지워지지 않습니다.'}
+      - name: group
+        label: 바로가기 묶음
+        type: select
+        default: 사업 관련
+        description: '진실추적 바로가기에서 이 글이 들어갈 묶음입니다.'
+        options:
+          values: [위원장, 사업 관련]
       - name: status
         label: 상태
         type: select

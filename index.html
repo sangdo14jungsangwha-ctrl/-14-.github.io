@@ -54,7 +54,7 @@
 <p class="newsnote">확인된 사실과 확인이 필요한 사항을 구분해 근거와 함께 정리합니다. 근거가 없는 내용은 단정하지 않고 "확인 요청"으로 표시하며, 특정인을 비난하려는 것이 아니라 투명한 사업 진행을 위한 확인입니다.</p>
 <div class="sub"><h3 class="subh">확인 요청·알림</h3>
 {% assign truth = site.truth | where_exp: "p", "p.hidden != true" | reverse %}{% include order.html posts=truth order=site.data.order.truth %}{% assign truth = ordered %}
-{% for p in truth %}<details class="doc"><summary>{% if p.important %}<span class="imp" title="먼저 읽어 주세요" aria-label="중요"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></span> {% endif %}{{ p.title | escape }}<time>{{ p.date | date: "%Y.%m.%d" }}</time></summary>
+{% for p in truth %}<details class="doc" data-g="{% if p.group == '위원장' %}위원장{% else %}사업 관련{% endif %}"><summary>{% if p.important %}<span class="imp" title="먼저 읽어 주세요" aria-label="중요"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></span> {% endif %}{{ p.title | escape }}<time>{{ p.date | date: "%Y.%m.%d" }}</time></summary>
 {% if p.video and p.video != "" %}{% assign vid = p.video | split: "youtu.be/" | last | split: "v=" | last | split: "shorts/" | last | split: "&" | first | split: "?" | first %}<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ vid | escape }}" title="{{ p.title | escape }}" allowfullscreen></iframe></div>{% endif %}
 {% if p.claim and p.claim != "" %}<p class="q"><b>확인하려는 내용:</b> {{ p.claim | escape }}</p>{% endif %}
 {{ p.content | markdownify | replace: 'src="/images/', img }}
@@ -207,10 +207,13 @@ if(el.tagName==='DETAILS'){var s=el.querySelector('summary').cloneNode(true);var
 else{var h=el.querySelector('.ptitle');t=h?h.textContent:''}
 t=t.replace(/\s+/g,' ').trim();if(!t)return;el.id=el.id||('j'+(++n));items.push([el,t])});
 if(!items.length)return;var box=document.createElement('div');box.className='jump';
-var lab=document.createElement('b');lab.textContent='바로가기';box.appendChild(lab);var ul=document.createElement('ul');
-items.forEach(function(p){var li=document.createElement('li'),a=document.createElement('a');a.href='#'+p[0].id;a.textContent=p[1];if(p[0].dataset.imp){var ic=p[0].querySelector('summary .imp').cloneNode(true);ic.removeAttribute('title');a.insertBefore(document.createTextNode(' '),a.firstChild);a.insertBefore(ic,a.firstChild);li.className='impli'}
+var lab=document.createElement('b');lab.textContent='바로가기';box.appendChild(lab);
+var groups=[['',items]];if(sec.dataset.k==='truth'){groups=['위원장','사업 관련'].map(function(g){return [g,items.filter(function(p){return (p[0].dataset.g||'사업 관련')===g})]}).filter(function(x){return x[1].length})}
+groups.forEach(function(gr){if(gr[0]){var gh=document.createElement('div');gh.className='jgrp';gh.textContent='['+gr[0]+']';box.appendChild(gh)}
+var ul=document.createElement('ul');
+gr[1].forEach(function(p){var li=document.createElement('li'),a=document.createElement('a');a.href='#'+p[0].id;a.textContent=p[1];if(p[0].dataset.imp){var ic=p[0].querySelector('summary .imp').cloneNode(true);ic.removeAttribute('title');a.insertBefore(document.createTextNode(' '),a.firstChild);a.insertBefore(ic,a.firstChild);li.className='impli'}
 a.addEventListener('click',function(e){e.preventDefault();if(p[0].tagName==='DETAILS')p[0].open=true;p[0].scrollIntoView({behavior:'smooth',block:'start'})});li.appendChild(a);ul.appendChild(li)});
-box.appendChild(ul);var h2=sec.querySelector('h2');h2.parentNode.insertBefore(box,h2.nextSibling)})})();
+box.appendChild(ul)});var h2=sec.querySelector('h2');h2.parentNode.insertBefore(box,h2.nextSibling)})})();
 </script>
 <script>document.querySelectorAll('.mailcopy').forEach(function(b){b.addEventListener('click',function(){var t=b.dataset.copy,o=b.textContent;function done(){b.textContent='복사됨';setTimeout(function(){b.textContent=o},1500)}
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){prompt('길게 눌러 복사하세요',t)})}else{prompt('길게 눌러 복사하세요',t)}})});</script>
