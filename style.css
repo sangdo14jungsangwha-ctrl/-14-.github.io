@@ -291,3 +291,6 @@ header.top.qtop .hrow{align-items:flex-start}
 .qrbtn .qrov{position:absolute;left:0;right:0;bottom:1px;display:block;text-align:center;white-space:nowrap;font-size:10px;font-weight:700;line-height:1.2;letter-spacing:-.5px;color:rgba(30,58,95,.55);pointer-events:none}
 .qrbtn .qrov b{display:inline;font-size:inherit;font-weight:900;color:#d0103a}
 @media(max-width:480px){.qrbtn{padding:4px}.qrbtn .qrov{font-size:9px}}
+/* 제목 조금 크게 (폰은 한 줄 유지) */
+header.top.qtop h1{font-size:29px}
+@media(max-width:480px){header.top.qtop h1{font-size:min(26px,6.6vw);white-space:nowrap}}
