@@ -71,6 +71,7 @@ content:
       - {name: source, label: 출처 (예 서울시 보도자료, 없으면 비워 두세요), type: string}
       - {name: link, label: 원문 주소 (있으면), type: string}
       - {name: video, label: 동영상 링크 (유튜브 주소, 없으면 비워 두세요), type: string}
+      - {name: hidden, label: '숨기기 (체크하면 홈페이지에 안 보임, 글은 남아 있음. 화면에는 최신 5개까지만 보임)', type: boolean}
       - {name: body, label: 내용, type: rich-text}
   - name: qna
     label: 문의/익명제보
