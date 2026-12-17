@@ -16,3 +16,4 @@ mail_reply_note: "제보한 부분은 위원장 외 확인불가하니, 정상�
 banner: true
 banner_image: /images/banner.jpg
 banner_caption: 예상 조감도
+header_bg: true

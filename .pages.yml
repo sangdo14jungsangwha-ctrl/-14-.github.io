@@ -126,6 +126,7 @@ content:
       - {name: banner, label: '맨 위 그림 보이기', type: boolean}
       - {name: banner_image, label: '맨 위 그림 파일 (가로로 긴 사진이 좋음)', type: image}
       - {name: banner_caption, label: '맨 위 그림 오른쪽 아래 작은 글씨 (예 이미지는 참고용, 비우면 숨김)', type: string}
+      - {name: header_bg, label: '제목·QR 부분 뒤에 맨 위 그림을 흐리게 깔기', type: boolean}
       - {name: kakao, label: 카카오톡 소통방 주소, type: string}
       - {name: form_url, label: 문의 접수 구글폼 주소 (없으면 비워 두기), type: string}
       - {name: tip_form_url, label: 익명제보 접수 구글폼 주소 (없으면 비워 두기), type: string}
