@@ -1,8 +1,29 @@
 title: 상도14구역 정상화추진위원회
 subtitle: 투명한 검증과 합리적 분담금으로 흔들림없는 명품 단지를 만들겠습니다
 contact: woolrimkorea@gmail.com
+contact_email: woolrimkorea@gmail.com
+mail_reply_note: 제보 내용 및 발신 이메일 주소는 위원장만 열람하며, 위원회 다른 위원에게는 공개되지 않습니다. 답변은 위원장이 직접 드릴 예정입니다.
+mail_privacy: >
+  수집 항목: 발신자 이메일 주소, 문의·제보 내용에 포함된 정보
+
+  수집·이용 목적: 문의 및 제보 접수, 사실 확인, 결과 답변
+
+  보유 및 이용 기간: 답변 및 처리 완료(접수일로부터 1년 후 파기)
+
+  유의사항: 이메일 발송 시 위 수집·이용에 동의한 것으로 간주하며, 원하지 않으실 경우 메일 발송을 중단하거나 익명제보 양식을 이용해
+  주세요. 타인의 개인정보(이름, 연락처 등)는 기재하지 말아 주세요.
+banner: false
+banner_image: /images/banner.jpg
+banner_caption: 예상 조감도
+header_bg: true
 kakao: https://open.kakao.com/o/gxvOoh1i
-tip_form_url: ""
+qr_top: true
+join_gate: true
+join_url: https://script.google.com/macros/s/AKfycbz20iwhC0ZQxBhG1OxgII_I5cSCVXN7m7WI06FzRkS1AL-WU5VRSS3Ie0JHZioRbyN6/exec
+join_purpose: 소통방 참여자(토지등소유자) 확인
+join_keep: 수집일로부터 1년 (목적 달성 시 즉시 파기)
+join_contact: 정상화추진위원회 위원장 (woolrimkorea@gmail.com)
+join_fail_block: true
 tip_intro: 확인이 필요한 내용이나 알고 계신 사실을 알려 주세요. 접수 양식은 로그인 없이 이름과 이메일을 받지 않습니다.
 tip_notice: |
   제보는 정상화추진위원회가 확인 절차를 거치며, 사실로 확인된 내용만 위원회 소식에 반영합니다.
@@ -11,21 +32,3 @@ tip_notice: |
   날짜, 문서 이름, 장소 등 근거가 되는 내용을 함께 적어 주시면 확인이 빨라집니다.
   허위 제보와 특정인을 비방하려는 제보는 반영하지 않습니다.
   사진이나 파일을 첨부할 때 본인이나 타인을 알아볼 수 있는 정보가 들어 있지 않은지 먼저 확인해 주세요.
-contact_email: woolrimkorea@gmail.com
-mail_reply_note: "제보 내용 및 발신 이메일 주소는 위원장만 열람하며, 위원회 다른 위원에게는 공개되지 않습니다. 답변은 위원장이 직접 드릴 예정입니다."
-mail_privacy: |
-  수집 항목: 발신자 이메일 주소, 문의·제보 내용에 포함된 정보
-  수집·이용 목적: 문의 및 제보 접수, 사실 확인, 결과 답변
-  보유 및 이용 기간: 답변 및 처리 완료(접수일로부터 1년 후 파기)
-  유의사항: 이메일 발송 시 위 수집·이용에 동의한 것으로 간주하며, 원하지 않으실 경우 메일 발송을 중단하거나 익명제보 양식을 이용해 주세요. 타인의 개인정보(이름, 연락처 등)는 기재하지 말아 주세요.
-banner: false
-banner_image: /images/banner.jpg
-banner_caption: 예상 조감도
-header_bg: true
-qr_top: true
-join_gate: true
-join_url: ""
-join_purpose: 소통방 참여자(토지등소유자) 확인
-join_keep: 수집일로부터 1년 (목적 달성 시 즉시 파기)
-join_fail_block: true
-join_contact: 정상화추진위원회 위원장 (woolrimkorea@gmail.com)
