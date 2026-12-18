@@ -23,6 +23,16 @@ function hide(){m.hidden=true;if(last&&last.focus)last.focus()}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.getAttribute('href')!==K)return;e.preventDefault();e.stopPropagation();last=a;show()},true);
 m.addEventListener('click',function(e){if(e.target===m||e.target.classList.contains('jgx'))hide()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)hide()});
+f.tail.addEventListener('input',function(){this.value=this.value.replace(/\D/g,'').slice(0,4)});
+function enter(){window.location.href=K}
+f.addEventListener('submit',function(e){e.preventDefault();var n=f.name.value.trim(),t=f.tail.value.trim();
+if(n.length<2){er.textContent='이름을 적어 주세요.';f.name.focus();return}
+if(!/^\d{4}$/.test(t)){er.textContent='휴대폰 뒷자리 숫자 4자리를 적어 주세요.';f.tail.focus();return}
+if(!f.agree.checked){er.textContent='개인정보 수집·이용에 동의해 주셔야 입장할 수 있습니다.';return}
+er.textContent='';go.disabled=true;go.textContent='확인 중…';
+if(!U){enter();return}
+var done=false,body=JSON.stringify({name:n,tail:t,page:location.href,time:new Date().toISOString()});
+function fail(){if(done)return;done=true;if(OPEN){enter()}else{go.disabled=false;go.textContent='다시 시도하기';er.textContent='전송이 되지 않았습니다. 잠시 후 다시 시도하거나 {{ jg.contact_email | default: jg.contact }} 로 문의해 주세요.'}}
 var tm=setTimeout(fail,8000);
 fetch(U,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body,redirect:'follow'}).then(function(r){return r.text()}).then(function(x){if(done)return;clearTimeout(tm);if(/ok/i.test(x)){done=true;enter()}else fail()},function(){clearTimeout(tm);fail()});
 });
