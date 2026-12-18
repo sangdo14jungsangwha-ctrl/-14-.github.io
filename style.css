@@ -371,3 +371,5 @@ nav.open .xtab{display:flex;grid-column:1/-1;flex-direction:row;justify-content:
 nav.open .xtab .ic{display:inline-block}
 nav.open .xtab[aria-pressed=true]{background:#1e3a5f;color:#fff}
 }
+/* 휴대폰: 바로가기 박스 안 단톡방 버튼 숨김 (상단 QR·하단 고정바로 충분) */
+@media(max-width:600px){.jump a.kbig{display:none}}
