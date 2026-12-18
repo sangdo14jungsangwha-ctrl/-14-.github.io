@@ -184,6 +184,7 @@ content:
       - {name: contact, label: 화면 맨 아래 문의 표시 (이메일 또는 전화), type: string}
       - {name: contact_email, label: '문의 받을 이메일 주소 (이메일로 문의하기 버튼에 연결, 비우면 버튼 숨김)', type: string}
       - {name: mail_reply_note, label: 이메일 주소 바로 아래 답변 안내 문구 (비우면 숨김), type: text}
+      - {name: mail_privacy, label: '[개인정보 수집·이용 안내] 내용 (한 줄에 하나, "항목: 내용" 형식, 비우면 숨김)', type: text}
       - {name: banner, label: '맨 위 그림 보이기', type: boolean}
       - {name: banner_image, label: '맨 위 그림 파일 (가로로 긴 사진이 좋음)', type: image}
       - {name: banner_caption, label: '맨 위 그림 오른쪽 아래 작은 글씨 (예 이미지는 참고용, 비우면 숨김)', type: string}
