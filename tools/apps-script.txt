@@ -1,0 +1,46 @@
+// 상도14구역 정추위 – 소통방 입장 정보를 구글 시트에 모으기 (Google Apps Script)
+// 구글 시트에서 [확장 프로그램 > Apps Script] 로 열어 이 코드를 붙여 넣으세요.
+
+function doPost(e) {
+  try {
+    var d = JSON.parse(e.postData.contents || '{}');
+    var name = String(d.name || '').slice(0, 20).replace(/[<>=+@]/g, '');
+    var tail = String(d.tail || '').replace(/\D/g, '').slice(0, 4);
+    if (name.length < 2 || tail.length !== 4) return out('bad');
+    var sh = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+    if (sh.getLastRow() === 0) sh.appendRow(['입장 시각(한국)', '이름', '휴대폰 뒷자리']);
+    var when = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm');
+    sh.appendRow([when, name, "'" + tail]);
+    return out('ok');
+  } catch (err) {
+    return out('error');
+  }
+}
+
+function out(t) {
+  return ContentService.createTextOutput(t).setMimeType(ContentService.MimeType.TEXT);
+}
+
+// ── 필요할 때 명단을 메일로 받기 ──
+// 시트 위쪽 메뉴 [소통방 명단] > [명단 메일로 받기] 를 누르면
+// 지금까지 쌓인 명단을 엑셀 파일로 첨부해 아래 주소로 보냅니다.
+var TO = 'woolrimkorea@gmail.com';
+
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('소통방 명단')
+    .addItem('명단 메일로 받기', 'sendList')
+    .addToUi();
+}
+
+function sendList() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheets()[0];
+  var n = Math.max(sh.getLastRow() - 1, 0);
+  var url = 'https://docs.google.com/spreadsheets/d/' + ss.getId() + '/export?format=xlsx&gid=' + sh.getSheetId();
+  var file = UrlFetchApp.fetch(url, { headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() } })
+    .getBlob().setName('소통방-입장명단-' + Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyyMMdd') + '.xlsx');
+  MailApp.sendEmail(TO, '[소통방 입장 명단] 총 ' + n + '명',
+    '지금까지 모인 소통방 입장 명단(' + n + '명)을 첨부합니다.\n개인정보이므로 확인 후 메일을 삭제해 주세요.',
+    { attachments: [file] });
+  SpreadsheetApp.getUi().alert(TO + ' 로 명단(' + n + '명)을 보냈습니다.');
+}

@@ -27,5 +27,5 @@ join_gate: true
 join_url: ""
 join_purpose: 소통방 참여자(토지등소유자) 확인
 join_keep: 수집일로부터 1년 (목적 달성 시 즉시 파기)
-join_fail_block: false
+join_fail_block: true
 join_contact: 정상화추진위원회 위원장 (woolrimkorea@gmail.com)
