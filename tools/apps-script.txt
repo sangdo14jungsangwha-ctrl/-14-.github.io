@@ -7,10 +7,12 @@ function doPost(e) {
     var name = String(d.name || '').slice(0, 20).replace(/[<>=+@]/g, '');
     var tail = String(d.tail || '').replace(/\D/g, '').slice(0, 4);
     if (name.length < 2 || tail.length !== 4) return out('bad');
+    if (d.agree !== true) return out('noagree');
     var sh = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
-    if (sh.getLastRow() === 0) sh.appendRow(['입장 시각(한국)', '이름', '휴대폰 뒷자리']);
+    if (sh.getLastRow() === 0) sh.appendRow(['입장 시각(한국)', '이름', '휴대폰 뒷자리', '개인정보 동의']);
+    else if (sh.getRange(1, 4).getValue() === '') sh.getRange(1, 4).setValue('개인정보 동의');
     var when = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm');
-    sh.appendRow([when, name, "'" + tail]);
+    sh.appendRow([when, name, "'" + tail, '동의함']);
     return out('ok');
   } catch (err) {
     return out('error');
