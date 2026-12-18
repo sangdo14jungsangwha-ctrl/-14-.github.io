@@ -356,3 +356,18 @@ body.fs2 section[data-k]{zoom:1.25}
 @media(min-width:721px){.kbar{left:50%;right:auto;transform:translateX(-50%);width:720px;max-width:100%;box-sizing:border-box;border-radius:12px 12px 0 0}}
 body.haskbar{padding-bottom:72px}
 body.haskbar .totop{display:none}
+/* 메뉴: 휴대폰은 앞 4개 + 더보기 (1줄 5칸) */
+.morebtn{display:none}
+@media(max-width:600px){
+nav{grid-template-columns:repeat(5,1fr);gap:5px;position:relative}
+nav button{min-height:50px;padding:6px 2px;font-size:13.5px;font-weight:600}
+nav button .ic{display:none}
+.morebtn{display:flex;flex-direction:row!important;gap:2px!important;border:1px solid #d5dbe4;border-radius:8px;background:#fff;color:#1e293b;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;align-items:center;justify-content:center;line-height:1.25;word-break:keep-all;text-align:center}
+.morebtn .mv{font-size:11px;transition:transform .15s}
+nav.open .morebtn .mv{transform:rotate(180deg)}
+.morebtn.on{background:#1e3a5f;color:#fff;border-color:#1e3a5f}
+nav .xtab{display:none}
+nav.open .xtab{display:flex;grid-column:1/-1;flex-direction:row;justify-content:flex-start;gap:8px;min-height:46px;padding:0 16px;font-size:15.5px;text-align:left;border-radius:8px;background:#f4f6f9}
+nav.open .xtab .ic{display:inline-block}
+nav.open .xtab[aria-pressed=true]{background:#1e3a5f;color:#fff}
+}
