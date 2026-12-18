@@ -307,3 +307,24 @@ a.kbig .kb2{display:block;font-size:17px;margin-top:2px}
 a.kbig:active{transform:translateY(1px);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 .jump a.kbig{margin:12px 0 2px;color:#191600}
 .jump a.kbig:before{content:none}
+/* 소통방 입장 전 확인 */
+.jgm{position:fixed;inset:0;z-index:1100;background:rgba(15,23,42,.6);display:flex;align-items:center;justify-content:center;padding:14px;overflow-y:auto}
+.jgm[hidden]{display:none}
+.jgbox{position:relative;background:#fff;border-radius:12px;padding:20px 18px 18px;max-width:360px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.3);margin:auto}
+.jgx{position:absolute;top:6px;right:8px;border:0;background:none;font-size:28px;line-height:1;color:#444;cursor:pointer;padding:4px 8px}
+.jgtt{display:block;text-align:center;color:#1e3a5f;font-size:19px;margin:2px 0 6px}
+.jgsub{font-size:14px;color:#444;text-align:center;margin:0 0 12px;line-height:1.55}
+.jgl{display:block;font-size:14.5px;font-weight:700;color:#222;margin:0 0 10px}
+.jgl input{display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:11px 12px;font-size:17px;border:1.5px solid #b8c2d0;border-radius:8px;user-select:text;-webkit-user-select:text}
+.jgl input:focus{outline:none;border-color:#1e3a5f;box-shadow:0 0 0 3px rgba(30,58,95,.15)}
+.jgpv{background:#f4f6f9;border:1px solid #e1e6ee;border-radius:8px;padding:9px 11px;font-size:12.5px;color:#444;line-height:1.5;margin:4px 0 10px}
+.jgpv b{display:block;color:#1e3a5f;font-size:13px;margin-bottom:4px}
+.jgpv ul{list-style:none;margin:0;padding:0}
+.jgpv li{margin:1px 0}
+.jgpv li span{display:inline-block;min-width:58px;margin-right:6px;font-weight:700;color:#333}
+.jgpv p{margin:5px 0 0;color:#666}
+.jgc{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:700;color:#8b2635;margin:0 0 6px;cursor:pointer}
+.jgc input{width:20px;height:20px;accent-color:#1e3a5f;margin:0}
+.jgerr{min-height:1em;font-size:13.5px;color:#c0262d;margin:2px 0 8px}
+.jggo{display:block;width:100%;padding:12px;border:0;border-radius:8px;background:#fee500;color:#191919;font-weight:800;font-size:16.5px;cursor:pointer}
+.jggo:disabled{opacity:.6}
