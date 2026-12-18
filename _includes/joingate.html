@@ -20,7 +20,7 @@ var K={{ jg.kakao | jsonify }},U={{ jg.join_url | default: "" | jsonify }},OPEN=
 var m=document.querySelector('.jgm');if(!m)return;var f=m.querySelector('form'),er=m.querySelector('.jgerr'),go=m.querySelector('.jggo'),last=null;
 function show(){var q=document.querySelector('.qrm');if(q)q.hidden=true;er.textContent='';go.disabled=false;go.textContent='확인하고 소통방 입장하기';m.hidden=false;setTimeout(function(){f.name.focus()},50)}
 function hide(){m.hidden=true;if(last&&last.focus)last.focus()}
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.getAttribute('href')!==K)return;e.preventDefault();e.stopPropagation();last=a;show()},true);
+document.addEventListener('click',function(e){var qb=e.target.closest&&e.target.closest('.qrbtn');if(qb){e.preventDefault();e.stopPropagation();last=qb;show();return}var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.getAttribute('href')!==K)return;e.preventDefault();e.stopPropagation();last=a;show()},true);
 m.addEventListener('click',function(e){if(e.target===m||e.target.classList.contains('jgx'))hide()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)hide()});
 f.tail.addEventListener('input',function(){this.value=this.value.replace(/\D/g,'').slice(0,4)});
