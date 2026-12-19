@@ -218,8 +218,7 @@ box.appendChild(ul)});var h2=sec.querySelector('h2');h2.parentNode.insertBefore(
 </script>
 {% if site.data.site.kakao and site.data.site.kakao != "" %}<script>(function(){var u={{ site.data.site.kakao | jsonify }};function mk(){var a=document.createElement('a');a.className='kbig';a.href=u;a.target='_blank';a.rel='noopener';a.innerHTML='<span class="kb1">💬 내 재산 지키기</span><span class="kb2">소유주 단톡방 바로 입장하기</span>';return a}
 ['news','post','truth'].forEach(function(k){var sec=document.querySelector('section[data-k="'+k+'"]');if(!sec)return;
-sec.querySelectorAll('details.doc').forEach(function(d){if(d.querySelector('a.kakao'))return;d.appendChild(mk())});
-var j=sec.querySelector('.jump');if(j)j.appendChild(mk())})})();</script>{% endif %}
+sec.querySelectorAll('details.doc').forEach(function(d){if(d.querySelector('a.kakao'))return;d.appendChild(mk())});})})();</script>{% endif %}
 <script>document.querySelectorAll('.mailcopy').forEach(function(b){b.addEventListener('click',function(){var t=b.dataset.copy,o=b.textContent;function done(){b.textContent='복사됨';setTimeout(function(){b.textContent=o},1500)}
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){prompt('길게 눌러 복사하세요',t)})}else{prompt('길게 눌러 복사하세요',t)}})});</script>
 <script>(function(){var k='sd14-fs';function set(v){document.body.classList.remove('fs1','fs2');if(v>0)document.body.classList.add('fs'+v);document.querySelectorAll('.fsz button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.fs==String(v))});try{localStorage.setItem(k,v)}catch(e){}}
